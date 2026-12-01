@@ -1,7 +1,7 @@
 // Cho phép mở trang khi không có mạng (điện thoại ở bếp, mất sóng).
-// tao_web.py thay cc0cc7c5f7 mỗi lần dựng để máy lấy bản mới.
-const BAN = 'cong-thuc-cc0cc7c5f7';
-const TEP = ['./', 'index.html', 'mon.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].concat(["anh/3892.jpg", "anh/3893.jpg", "anh/3894.jpg", "anh/3895.jpg", "anh/3896.jpg", "anh/3897.jpg", "anh/3898.jpg", "anh/3899.jpg", "anh/3900.jpg", "anh/3901.jpg", "anh/3902.jpg", "anh/3903.jpg", "anh/3904.jpg", "anh/3905.jpg", "anh/3906.jpg", "anh/3907.jpg", "anh/3908.jpg", "anh/3909.jpg", "anh/3910.jpg"]);
+// tao_web.py thay 09561051bf mỗi lần dựng để máy lấy bản mới.
+const BAN = 'cong-thuc-09561051bf';
+const TEP = ['./', 'index.html', 'mon.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].concat(["anh/3892.jpg", "anh/3893.jpg", "anh/3894.jpg", "anh/3895.jpg", "anh/3896.jpg", "anh/3897.jpg", "anh/3898.jpg", "anh/3899.jpg", "anh/3900.jpg", "anh/3901.jpg", "anh/3902.jpg", "anh/3903.jpg", "anh/3904.jpg", "anh/3905.jpg", "anh/3906.jpg", "anh/3907.jpg", "anh/3908.jpg", "anh/3909.jpg", "anh/3910.jpg", "anh/brownie-chuoi-cacao.jpg", "anh/brownie-chuoi-yen-mach.jpg", "anh/brownie-sua-chua-whey.jpg", "anh/tiramisu-banh-gao.jpg", "anh/tiramisu-sua-chua-hy-lap.jpg", "anh/yen-mach-tiramisu.jpg"]);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(BAN).then(c => c.addAll(TEP)).then(() => self.skipWaiting()));

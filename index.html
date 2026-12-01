@@ -347,6 +347,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
   <symbol id="i-loc" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.55 5.2 5.75.84-4.16 4.05.98 5.72L12 16.7l-5.12 2.7.98-5.72L3.7 9.64l5.75-.84z"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2c0 .7.8 1.1 1.4.7l10-6.6a.85.85 0 0 0 0-1.4l-10-6.6C8.8 4.3 8 4.7 8 5.4z"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
@@ -459,7 +460,8 @@ ol.buoc{list-style:none;margin:0;padding:0}
   const nhanUoc = m => m.nguon_so === 'uoc-tinh' ? 'Ước tính' : m.nguon_so === 'kenh-kcal' ? 'Macro ước tính' : '';
   const donVi = m => { const n = soPhan(m); if (n === 1) return m.phan_ten === 'phần' ? 'cả phần' : '1 ' + m.phan_ten; return '/ ' + m.phan_ten; };
 
-  MON.forEach(m => {
+  MON.forEach((m, i) => {
+    m._i = i;
     const chu = [m.ten, m.loai, m.dam_chinh, m.cach_nau];
     m.nguyen_lieu.forEach(g => g.ds.forEach(x => chu.push(x.ten)));
     m._tim = boDau(chu.join(' '));
@@ -471,7 +473,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
   };
   const LOAI = thuTu('loai', ['Món chính', 'Làm sẵn ăn dần', 'Bánh & ăn vặt', 'Đồ uống']);
   const DAM = thuTu('dam_chinh', ['Gà', 'Tôm', 'Cá', 'Không thịt']);
-  const NAU = thuTu('cach_nau', ['Nồi chiên', 'Hấp', 'Nấu / luộc', 'Cuốn', 'Xay']);
+  const NAU = thuTu('cach_nau', ['Nồi chiên', 'Hấp', 'Nấu / luộc', 'Nướng', 'Cuốn', 'Xay', 'Không nấu']);
 
   function khop(m, s) {
     if (s.loai && m.loai !== s.loai) return false;
@@ -491,7 +493,8 @@ ol.buoc{list-style:none;margin:0;padding:0}
       if (k === 'kcal') return A.kcal - B.kcal;
       if (k === 'dam') return B.dam - A.dam;
       if (k === 'tile') return (b.tong.dam / b.tong.kcal) - (a.tong.dam / a.tong.kcal);
-      return Math.max(...b.tin) - Math.max(...a.tin);
+      // Mới lưu trước: theo ngày lưu, cùng ngày thì món ghi sau trong mon.json lên trước (món từ web không có số tin Telegram)
+      return b.luu_ngay.localeCompare(a.luu_ngay) || b._i - a._i;
     });
     return ds;
   }
@@ -674,6 +677,9 @@ ol.buoc{list-style:none;margin:0;padding:0}
     const videoChu = m.video.length > 1
       ? ' · video ' + m.video.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(', ')
       : '';
+    // Món lấy từ trang web: không có video, có link_goc (trang công thức gốc)
+    const goc = m.link_goc ? `<a class="btn ghost" href="${esc(m.link_goc)}" target="_blank" rel="noopener">${icon('link')}Xem công thức gốc</a>` : '';
+    const theo = kenh.kieu === 'web' ? 'Theo trang ' : kenh.kieu === 'youtube' ? 'Theo kênh YouTube ' : 'Theo kênh ';
     let tongNL = 0;
     const nl = m.nguyen_lieu.map(g => `<div class="ing-g">${g.nhom ? `<h4>${esc(g.nhom)}</h4>` : ''}<ul>${g.ds.map(x => {
       tongNL += x.kcal;
@@ -684,12 +690,12 @@ ol.buoc{list-style:none;margin:0;padding:0}
       <div class="d-wrap vao">
         <div class="d-media">
           <div class="hero" id="hero"><img fetchpriority="high" src="${GOC}${esc(m.anh)}" alt="${esc(m.ten)}" width="600" height="1066"></div>
-          <div class="d-act">${video}<button type="button" class="btn" data-nau>${icon('cook')}Nấu từng bước</button></div>
+          <div class="d-act">${video}${goc}<button type="button" class="btn" data-nau>${icon('cook')}Nấu từng bước</button></div>
         </div>
         <div class="d-main">
           <header class="d-head">
             <h2 id="dTitle" tabindex="-1">${esc(m.ten)}</h2>
-            <p class="src">Theo kênh ${kenh.link ? `<a href="${esc(kenh.link)}" target="_blank" rel="noopener">${esc(kenh.ten)}</a>` : esc(kenh.ten || '')}${videoChu} · lưu ${ngay}</p>
+            <p class="src">${theo}${kenh.link ? `<a href="${esc(kenh.link)}" target="_blank" rel="noopener">${esc(kenh.ten)}</a>` : esc(kenh.ten || '')}${videoChu} · lưu ${ngay}</p>
           </header>
           <dl class="facts">
             <div><dt>Loại</dt><dd>${esc(m.loai)}</dd></div>
@@ -712,7 +718,8 @@ ol.buoc{list-style:none;margin:0;padding:0}
         </div>
       </div>`;
     veNhan(m, false);
-    $('vAct').innerHTML = (m.video.length ? `<a class="btn ghost" href="${esc(m.video[0])}" target="_blank" rel="noopener">${icon('play', 'fill')}Video</a>` : '') +
+    $('vAct').innerHTML = (m.video.length ? `<a class="btn ghost" href="${esc(m.video[0])}" target="_blank" rel="noopener">${icon('play', 'fill')}Video</a>`
+      : m.link_goc ? `<a class="btn ghost" href="${esc(m.link_goc)}" target="_blank" rel="noopener">${icon('link')}Trang gốc</a>` : '') +
       `<button type="button" class="btn rong" data-nau>${icon('cook')}Nấu từng bước</button>`;
     $('vTen').textContent = m.ten;
     datSaoChiTiet();
@@ -881,7 +888,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
   });
 
   const kenhTen = Object.keys(D.kenh).map(k => `<a href="${esc(D.kenh[k].link)}" target="_blank" rel="noopener">${esc(D.kenh[k].ten)}</a>`).join(', ');
-  $('foot').innerHTML = 'Công thức lấy từ video của kênh ' + kenhTen + '. Trang lưu để tự nấu.<br>Cập nhật ' + esc(D.cap_nhat || '') + '.';
+  $('foot').innerHTML = 'Nguồn công thức: ' + kenhTen + '. Trang lưu để tự nấu.<br>Cập nhật ' + esc(D.cap_nhat || '') + '.';
 
   capNhat();
   theoHash();
