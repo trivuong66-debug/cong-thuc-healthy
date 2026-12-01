@@ -125,7 +125,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 /* Bố cục danh sách */
 .layout{padding-top:16px;padding-bottom:48px}
 .side-loc{display:none}
-.kq{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.kq{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
 #count{margin:0;font-size:.875rem;color:var(--ink-2)}
 #count b{color:var(--ink)}
 .dang-loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 12px}
@@ -158,7 +158,7 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 .c-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transition:transform .5s var(--ease)}
 @media (hover:hover){.card:hover .c-img img{transform:scale(1.035)}}
 .c-body{display:flex;flex-direction:column;flex:1;padding:10px 12px 12px}
-.c-body h2{margin:0 0 10px;font-size:.9375rem;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.c-body h2,.c-body h3{margin:0 0 10px;font-size:.9375rem;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .c-kcal{margin-top:auto;padding-top:6px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;row-gap:2px}
 .c-kcal b{font-size:1.5rem;line-height:1;font-weight:850;font-stretch:76%;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .c-kcal .u{font-size:.75rem;color:var(--muted)}
@@ -337,6 +337,103 @@ ol.buoc{list-style:none;margin:0;padding:0}
   .buoc button:hover .tx{text-decoration:underline;text-decoration-color:var(--line-2)}
   .lnk:hover{text-decoration-thickness:2px}
 }
+
+/* ===== Ngày mai + nhóm nguyên liệu (02/12/2026) ===== */
+/* Nút thêm vào ngày mai: biểu tượng túi + (chưa thêm) / túi ✓ (đã thêm) */
+[data-mai] .ok{display:none}
+[data-mai][aria-pressed="true"] .ok{display:inline}
+[data-mai][aria-pressed="true"] .them{display:none}
+.mai-btn{position:absolute;top:52px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:var(--btn-glass);color:var(--btn-glass-ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgb(0 0 0 / .18)}
+.mai-btn::before{content:"";position:absolute;inset:-4px}
+.mai-btn .i{width:19px;height:19px}
+.mai-btn[aria-pressed="true"],.v-bar .ibtn[data-mai][aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* Túi đã chọn: nền mực, biểu tượng nét trắng (màu vàng chỉ dành cho sao) */
+.ibtn[data-mai][aria-pressed="true"] .i{fill:none;stroke:currentColor}
+.d-mai{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+.d-mai .btn{height:44px;padding:0 16px}
+.d-mai .btn[aria-pressed="true"]{background:var(--sunk);border-color:transparent}
+
+/* Nút nổi mở danh sách ngày mai */
+.mai-fab{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:12;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:52px;max-width:calc(100% - 32px);padding:0 18px 0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9375rem;white-space:nowrap;cursor:pointer;box-shadow:0 6px 24px rgb(0 0 0 / .28)}
+.mai-fab .so{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--paper);color:var(--ink);font-size:.8125rem}
+.mai-fab .kc{font-weight:500;opacity:.75}
+.mai-fab.nay{animation:nay .45s var(--ease)}
+@keyframes nay{40%{transform:translateX(-50%) scale(1.07)}}
+body.co-mai .layout{padding-bottom:104px}
+
+/* Chọn cách xem danh sách */
+.seg{display:inline-flex;flex:none;padding:3px;border-radius:999px;background:var(--sunk)}
+.seg button{height:34px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:.8125rem;font-weight:600;color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(22 20 15 / .14)}
+
+/* Nhóm món dùng chung nguyên liệu */
+.nhom-ds{display:flex;flex-direction:column;gap:36px}
+.nh-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:6px;margin-bottom:14px;border-bottom:2px solid var(--ink)}
+.nh-h small{display:block;font-size:.75rem;font-weight:600;color:var(--muted)}
+.nh-h h2{margin:2px 0 0;font-size:1.25rem;line-height:1.15;font-weight:850;font-stretch:82%;text-wrap:balance}
+.nh-h > span{flex:none;font-size:.8125rem;color:var(--muted)}
+@media (min-width:768px){.nh-h h2{font-size:1.5rem}}
+
+/* Hàng món (ngày mai, gợi ý, món dùng chung nguyên liệu) */
+.rm-ds{list-style:none;margin:0;padding:0}
+.rm{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.rm > a{flex:1;min-width:0;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;color:inherit;text-decoration:none}
+.rm img{display:block;width:56px;height:70px;object-fit:cover;border-radius:8px;background:var(--sunk)}
+.gt b{display:block;font-weight:650;line-height:1.3}
+.gt span{display:block;margin-top:2px;font-size:.8125rem;line-height:1.4;color:var(--ink-2)}
+.gk{font-size:.8125rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rm .ibtn{background:var(--sunk);box-shadow:none;color:var(--ink)}
+/* Hàng món trong Ngày mai: số phần ăn nằm dòng riêng dưới tên món */
+.rm.mm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:4px;padding-bottom:12px}
+.mm > a{grid-column:1;grid-row:1;padding-bottom:6px}
+.mm > .sh-x{grid-column:2;grid-row:1;margin-top:6px}
+.mm-ct{grid-column:1 / -1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-left:68px;font-size:.8125rem;color:var(--ink-2)}
+.mm-ct > b{font-weight:650;color:var(--ink)}
+.mm-me{color:var(--muted)}
+.rm .ibtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.stepper.sm{gap:2px}
+.stepper.sm button{width:36px;height:36px}
+.stepper.sm output{min-width:30px;font-size:1rem}
+@media (hover:hover){.rm > a:hover b{text-decoration:underline;text-underline-offset:3px}}
+
+/* Trang Ngày mai */
+.mai{z-index:29}
+.v-bar.co-dinh{margin-bottom:0}
+/* Chữ "Ngày mai" trên thanh chỉ hiện khi tiêu đề lớn đã cuộn khuất */
+.v-bar.co-dinh .t{opacity:0}
+.v-bar.co-dinh.hien .t{opacity:1}
+.v-bar .lnk{margin-left:auto}
+.m-wrap{max-width:1180px;margin:0 auto;padding:8px 16px 56px}
+.m-head{padding:4px 0 20px}
+.m-head h2{margin:0;font-size:2rem;line-height:1.05;font-weight:850;font-stretch:80%;outline:none}
+.m-head p{margin:6px 0 0;font-size:.875rem;color:var(--ink-2)}
+.m-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);grid-template-areas:"mon" "tong" "cho" "goi"}
+.m-mon{grid-area:mon}.m-tong{grid-area:tong}.m-cho{grid-area:cho}.m-goi{grid-area:goi}
+.m-rong p{margin:0 0 12px;max-width:44ch;color:var(--ink-2)}
+.m-rong .i{vertical-align:-4px}
+.m-rong .btn{margin-top:8px}
+.cho-nhom h4{margin:18px 0 0;font-size:.8125rem;font-weight:700;color:var(--ink-2)}
+.cho-ds{list-style:none;margin:0;padding:0}
+.cho-ds li{border-bottom:1px solid var(--line)}
+.cho{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:12px;align-items:start;padding:11px 0;cursor:pointer}
+.cho input{width:20px;height:20px;margin:1px 0 0}
+.ct b{display:block;font-weight:600;line-height:1.35}
+.ct span{display:block;margin-top:2px;font-size:.75rem;line-height:1.45;color:var(--muted)}
+.cl{max-width:13em;text-align:right;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.xong .ct b,.xong .cl{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.cho-san{margin-top:18px}
+.cho-san summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:.875rem;font-weight:700;color:var(--ink-2);cursor:pointer;list-style:none}
+.cho-san summary::-webkit-details-marker{display:none}
+.cho-san summary::after{content:"";width:7px;height:7px;margin-left:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.cho-san[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.cho-san summary small{font-weight:500;color:var(--muted)}
+.cho-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+@media (min-width:1024px){
+  .m-wrap{padding:24px 24px 64px}
+  .m-head h2{font-size:2.5rem}
+  .m-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"mon cho" "tong cho" "goi cho";column-gap:56px;align-items:start}
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -356,6 +453,8 @@ ol.buoc{list-style:none;margin:0;padding:0}
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
   <symbol id="i-cook" viewBox="0 0 24 24"><path d="M3 11h18M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5M9 7.5c0-1.2 1-1.4 1-2.6M14 7.5c0-1.2 1-1.4 1-2.6"/></symbol>
+  <symbol id="i-mai" viewBox="0 0 24 24"><path d="M5 8h14l-1.15 11.2a2 2 0 0 1-2 1.8H8.15a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M12 11.5v5M9.5 14h5"/></symbol>
+  <symbol id="i-mai-ok" viewBox="0 0 24 24"><path d="M5 8h14l-1.15 11.2a2 2 0 0 1-2 1.8H8.15a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M9.3 14.2l2 2 3.5-3.8"/></symbol>
 </svg>
 
 <a class="skip" href="#noiDung">Tới danh sách món</a>
@@ -384,13 +483,15 @@ ol.buoc{list-style:none;margin:0;padding:0}
 <div class="wrap layout">
   <aside class="side-loc loc" id="sideLoc" aria-label="Bộ lọc"></aside>
   <main id="noiDung" tabindex="-1">
-    <div class="kq"><p id="count" aria-live="polite"></p></div>
+    <div class="kq"><p id="count" aria-live="polite"></p><div class="seg" id="seg" role="group" aria-label="Cách xem danh sách"><button type="button" data-xem="mon" aria-pressed="true">Từng món</button><button type="button" data-xem="nhom" aria-pressed="false">Theo nguyên liệu</button></div></div>
     <div class="dang-loc" id="dangLoc" hidden></div>
     <div class="grid" id="grid"></div>
+    <div class="nhom-ds" id="nhomDs" hidden></div>
     <div class="empty" id="empty" hidden></div>
   </main>
 </div>
 <footer class="foot" id="foot"></footer>
+<button type="button" class="mai-fab" id="maiFab" hidden></button>
 
 <dialog class="sheet" id="dlgLoc" aria-labelledby="locT">
   <div class="sh-head"><h2 id="locT">Lọc và sắp xếp</h2><button type="button" class="sh-x" id="dongLoc" aria-label="Đóng"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -402,10 +503,20 @@ ol.buoc{list-style:none;margin:0;padding:0}
   <div class="v-bar" id="vBar">
     <button type="button" class="ibtn" id="vBack" aria-label="Quay lại danh sách"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
     <div class="t" id="vTen" aria-hidden="true"></div>
+    <button type="button" class="ibtn" id="vMai" data-mai="" aria-pressed="false" aria-label="Thêm vào ngày mai"><svg class="i them" aria-hidden="true"><use href="#i-mai"/></svg><svg class="i ok" aria-hidden="true"><use href="#i-mai-ok"/></svg></button>
     <button type="button" class="ibtn" id="vStar" aria-pressed="false" aria-label="Lưu món"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></button>
   </div>
   <div id="detail"></div>
   <div class="v-act" id="vAct"></div>
+</section>
+
+<section class="view mai" id="mai" aria-labelledby="maiT" hidden>
+  <div class="v-bar dac co-dinh" id="maiBar">
+    <button type="button" class="ibtn" id="maiBack" aria-label="Quay lại danh sách món"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <div class="t" aria-hidden="true">Ngày mai</div>
+    <button type="button" class="lnk" id="maiXoa">Xóa hết</button>
+  </div>
+  <div id="maiBody"></div>
 </section>
 
 <section class="cook" id="cook" role="dialog" aria-modal="true" aria-labelledby="ckSo" hidden>
@@ -442,8 +553,11 @@ ol.buoc{list-style:none;margin:0;padding:0}
 
   const sao = doc('sao', {});
   const chiaRieng = doc('chia', {});
+  // Ngày mai: {id món: số phần sẽ ăn}. Đi chợ tính đủ cả mẻ (meCan). tich: {mã nguyên liệu: 1} đã mua hoặc nhà có sẵn.
+  const mai = doc('mai', {});
+  const tich = doc('mai-tich', {});
   const SORTS = [['moi', 'Mới lưu trước'], ['kcal', 'Ít kcal nhất'], ['dam', 'Nhiều đạm nhất'], ['tile', 'Đạm cao so với kcal']];
-  const st = {q: '', loai: '', dam: '', nau: '', sort: doc('sort', 'moi'), chiSao: false};
+  const st = {q: '', loai: '', dam: '', nau: '', sort: doc('sort', 'moi'), chiSao: false, xem: doc('xem', 'mon')};
   if (!SORTS.some(s => s[0] === st.sort)) st.sort = 'moi';
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -466,6 +580,33 @@ ol.buoc{list-style:none;margin:0;padding:0}
     m.nguyen_lieu.forEach(g => g.ds.forEach(x => chu.push(x.ten)));
     m._tim = boDau(chu.join(' '));
   });
+  const MON_ID = Object.fromEntries(MON.map(m => [m.id, m]));
+  Object.keys(mai).forEach(id => { if (!MON_ID[id]) delete mai[id]; });
+
+  // ===== Nguyên liệu gốc (du-lieu/nguyen-lieu.json, tao_web.py đưa vào mon.js) =====
+  const NL = D.nl || {nhom: [], goc: {}, w: {}, ho: {}};
+  const NHOM = D.nhom || [];
+  const hoaDau = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const tenHo = k => NL.ho[k] || k;
+  const tongW = ks => ks.reduce((s, k) => s + (NL.w[k] || 1), 0);
+  const tenMonNgan = m => m.ten.split(/\s*[(,]/)[0];
+  function fmtLuong(v, dv) {
+    if (dv === 'g' && v >= 1000) return so(v / 1000, 1) + ' kg';
+    if (dv === 'ml' && v >= 1000) return so(v / 1000, 1) + ' lít';
+    return (dv === 'g' || dv === 'ml') ? so(Math.round(v)) + ' ' + dv : so(Math.round(v * 10) / 10, 1) + ' ' + dv;
+  }
+  // Món dùng chung nhiều nguyên liệu nhất với m. So theo m.so (đã bỏ gia vị); nguyên liệu càng ít món dùng thì càng nặng ký.
+  function giongMon(m, n = 4) {
+    const a = new Set(m.so || []);
+    return MON.filter(x => x !== m).map(x => {
+      const chung = (x.so || []).filter(k => a.has(k));
+      return {m: x, chung, s: chung.length ? tongW(chung) / tongW([...new Set([...a, ...(x.so || [])])]) : 0};
+    }).filter(r => r.s >= 0.1).sort((p, q) => q.s - p.s).slice(0, n);
+  }
+  const nutMai = (m, cls = 'mai-btn') => {
+    const co = !!mai[m.id];
+    return `<button type="button" class="${cls}" data-mai="${esc(m.id)}" aria-pressed="${co}" aria-label="${co ? 'Bỏ khỏi ngày mai: ' : 'Thêm vào ngày mai: '}${esc(m.ten)}">${icon('mai', 'them')}${icon('mai-ok', 'ok')}</button>`;
+  };
 
   const thuTu = (truong, uuTien) => {
     const co = new Set(MON.map(m => m[truong]));
@@ -529,13 +670,13 @@ ol.buoc{list-style:none;margin:0;padding:0}
   }
 
   // ===== Lưới món =====
-  function theMon(m, thuTuThe) {
+  function theMon(m, thuTuThe, h = 'h2') {
     const v = moiPhan(m), luu = !!sao[m.id], nh = nhanUoc(m);
     return `<article class="card">
       <a href="#/${encodeURIComponent(m.id)}">
         <div class="c-img"><img loading="${thuTuThe < 4 ? 'eager' : 'lazy'}" decoding="async" src="${GOC}${esc(m.anh)}" alt="" width="600" height="1066"></div>
         <div class="c-body">
-          <h2>${esc(m.ten)}</h2>
+          <${h}>${esc(m.ten)}</${h}>
           <div class="c-kcal"><b>${uoc(m) ? '≈' : ''}${so(v.kcal)}</b><span class="u">kcal ${esc(donVi(m))}</span>${nh ? `<span class="uoc">${nh}</span>` : ''}</div>
           <div class="c-mac">
             <div><b>${so(v.dam)}g</b><span><i class="dot p"></i>Đạm</span></div>
@@ -545,6 +686,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
         </div>
       </a>
       <button type="button" class="star" data-sao="${esc(m.id)}" aria-pressed="${luu}" aria-label="${luu ? 'Bỏ lưu' : 'Lưu'} ${esc(m.ten)}">${icon('star')}</button>
+      ${nutMai(m)}
     </article>`;
   }
 
@@ -560,7 +702,29 @@ ol.buoc{list-style:none;margin:0;padding:0}
     $('dangLoc').innerHTML = pills.map(([k, t]) => `<button type="button" class="pill" data-bo="${k}" aria-label="Bỏ lọc ${esc(t)}">${esc(t)}${icon('x')}</button>`).join('') +
       (pills.length > 1 ? '<button type="button" class="lnk" data-bo="het">Xóa tất cả</button>' : '');
     $('dangLoc').hidden = !pills.length;
-    $('grid').innerHTML = ds.map(theMon).join('');
+    // Xem theo nhóm nguyên liệu: nhóm tính sẵn trong tao_web.py (D.nhom); trong nhóm giữ thứ tự sắp xếp đang chọn
+    const theoNhom = st.xem === 'nhom' && NHOM.length > 0;
+    $('seg').hidden = !NHOM.length;
+    document.querySelectorAll('[data-xem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.xem === (theoNhom ? 'nhom' : 'mon')));
+    $('grid').hidden = theoNhom;
+    $('nhomDs').hidden = !theoNhom;
+    if (theoNhom) {
+      const vt = new Map(ds.map((m, i) => [m.id, i]));
+      let k = 0, soNhom = 0;
+      $('nhomDs').innerHTML = NHOM.map(g => {
+        const ms = g.mon.filter(id => vt.has(id)).sort((a, b) => vt.get(a) - vt.get(b)).map(id => MON_ID[id]);
+        if (!ms.length) return '';
+        soNhom++;
+        const ten = g.kieu === 'rieng' ? 'Món riêng' : hoaDau(g.chung.map(tenHo).join(' · '));
+        const nho = g.kieu === 'chung' ? 'Dùng chung' : g.kieu === 'dam' ? 'Chỉ chung đạm, rau củ mỗi món một kiểu' : 'Ít chung nguyên liệu với món khác';
+        return `<section class="nhom"><div class="nh-h"><div><small>${nho}</small><h2>${esc(ten)}</h2></div><span>${ms.length} món</span></div><div class="grid">${ms.map(m => theMon(m, k++, 'h3')).join('')}</div></section>`;
+      }).join('');
+      $('grid').innerHTML = '';
+      if (soNhom) $('count').insertAdjacentHTML('beforeend', ' · ' + soNhom + ' nhóm');
+    } else {
+      $('grid').innerHTML = ds.map((m, i) => theMon(m, i)).join('');
+      $('nhomDs').innerHTML = '';
+    }
     const rong = !ds.length;
     $('empty').hidden = !rong;
     if (rong) {
@@ -603,7 +767,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
     if (sao[id]) delete sao[id]; else sao[id] = 1;
     ghi('sao', sao);
   }
-  $('grid').addEventListener('click', e => {
+  const bamSao = e => {
     const s = e.target.closest('[data-sao]');
     if (!s) return;
     e.preventDefault();
@@ -613,6 +777,16 @@ ol.buoc{list-style:none;margin:0;padding:0}
     s.setAttribute('aria-pressed', luu);
     s.setAttribute('aria-label', (luu ? 'Bỏ lưu ' : 'Lưu ') + m.ten);
     dongBo();
+  };
+  $('grid').addEventListener('click', bamSao);
+  $('nhomDs').addEventListener('click', bamSao);
+
+  // Nút túi (thêm / bỏ ngày mai) ở thẻ món, trang món, gợi ý; nút chọn cách xem
+  document.addEventListener('click', e => {
+    const x = e.target.closest('[data-xem]');
+    if (x) { st.xem = x.dataset.xem; ghi('xem', st.xem); veLuoi(); return; }
+    const b = e.target.closest('[data-mai]');
+    if (b && b.dataset.mai && MON_ID[b.dataset.mai]) { e.preventDefault(); doiMai(b.dataset.mai); }
   });
 
   const q = $('q');
@@ -696,6 +870,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
           <header class="d-head">
             <h2 id="dTitle" tabindex="-1">${esc(m.ten)}</h2>
             <p class="src">${theo}${kenh.link ? `<a href="${esc(kenh.link)}" target="_blank" rel="noopener">${esc(kenh.ten)}</a>` : esc(kenh.ten || '')}${videoChu} · lưu ${ngay}</p>
+            <div class="d-mai"><button type="button" class="btn ghost" data-mai="${esc(m.id)}" aria-pressed="${!!mai[m.id]}">${icon('mai', 'them')}${icon('mai-ok', 'ok')}<span class="them">Thêm vào ngày mai</span><span class="ok">Đã có trong ngày mai</span></button><a class="lnk" href="#/ngay-mai" data-mai-xem${dsMai().length ? '' : ' hidden'}>Xem danh sách đi chợ</a></div>
           </header>
           <dl class="facts">
             <div><dt>Loại</dt><dd>${esc(m.loai)}</dd></div>
@@ -715,6 +890,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
             <ol class="buoc">${m.cach_lam.map((s, i) => `<li><button type="button" aria-pressed="false"><span class="so">${i + 1}</span><span class="tx">${esc(s)}</span></button></li>`).join('')}</ol>
           </section>
           ${m.meo && m.meo.length ? `<section class="meo" aria-labelledby="meoT"><div class="sec-h"><h3 id="meoT">Ghi chú</h3></div><ul>${m.meo.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : ''}
+          ${veGiong(m)}
         </div>
       </div>`;
     veNhan(m, false);
@@ -722,6 +898,8 @@ ol.buoc{list-style:none;margin:0;padding:0}
       : m.link_goc ? `<a class="btn ghost" href="${esc(m.link_goc)}" target="_blank" rel="noopener">${icon('link')}Trang gốc</a>` : '') +
       `<button type="button" class="btn rong" data-nau>${icon('cook')}Nấu từng bước</button>`;
     $('vTen').textContent = m.ten;
+    $('vMai').dataset.mai = m.id;
+    dongBoMai();
     datSaoChiTiet();
     theoDoiHero();
   }
@@ -844,35 +1022,282 @@ ol.buoc{list-style:none;margin:0;padding:0}
     if (Math.abs(dx) > 60 && Math.abs(dy) < 50) buoc(dx < 0 ? 1 : -1);
   });
 
+  // ===== Ngày mai: món định nấu → cộng nguyên liệu thành danh sách đi chợ (02/12/2026) =====
+  // [món, số phần ăn]. Món làm cả mẻ (gỏi cuốn 4 cuốn, brownie 9 miếng) thì ăn 1 phần vẫn phải nấu nguyên mẻ.
+  const dsMai = () => Object.keys(mai).filter(id => MON_ID[id]).map(id => [MON_ID[id], mai[id]]);
+  const meCan = (m, an) => Math.max(1, Math.ceil(an / soPhan(m)));
+  const dsMe = ds => ds.map(([m, an]) => [m, meCan(m, an)]);
+  const tenPhan = m => soPhan(m) === 1 ? 'phần' : m.phan_ten;
+
+  function doiMai(id) {
+    if (mai[id]) delete mai[id];
+    else {
+      // Danh sách đang trống thì đây là lần lên thực đơn mới: bỏ dấu tích của lần đi chợ trước
+      if (!dsMai().length) for (const k in tich) delete tich[k];
+      mai[id] = 1;
+    }
+    ghi('mai', mai); ghi('mai-tich', tich);
+    dongBoMai(true);
+    if (!$('mai').hidden) {
+      veMai();
+      const sel = `[data-bo-mai="${CSS.escape(id)}"],[data-mai="${CSS.escape(id)}"]`;
+      ($('maiBody').querySelector(sel) || $('maiT')).focus();
+    }
+  }
+  function dongBoMai(doi) {
+    document.querySelectorAll('[data-mai]').forEach(b => {
+      const m = MON_ID[b.dataset.mai];
+      if (!m) return;
+      const co = !!mai[m.id];
+      b.setAttribute('aria-pressed', co);
+      if (b.hasAttribute('aria-label')) b.setAttribute('aria-label', (co ? 'Bỏ khỏi ngày mai: ' : 'Thêm vào ngày mai: ') + m.ten);
+    });
+    const coMon = dsMai().length > 0;
+    document.querySelectorAll('[data-mai-xem]').forEach(a => { a.hidden = !coMon; });
+    veFab(doi);
+  }
+  function veFab(doi) {
+    const ds = dsMai(), f = $('maiFab');
+    document.body.classList.toggle('co-mai', ds.length > 0);
+    if (!ds.length) { f.hidden = true; return; }
+    const kc = ds.reduce((s, [m, an]) => s + moiPhan(m).kcal * an, 0);
+    f.innerHTML = `${icon('mai')}<span>Ngày mai</span><span class="so num">${ds.length}</span><span class="kc num">${so(kc)} kcal</span>`;
+    f.setAttribute('aria-label', `Ngày mai: ${ds.length} món, ${so(kc)} kcal. Mở danh sách đi chợ`);
+    f.hidden = false;
+    if (doi) { f.classList.remove('nay'); void f.offsetWidth; f.classList.add('nay'); }
+  }
+  $('maiFab').addEventListener('click', () => diToi('#/ngay-mai'));
+
+  // Nhân lượng ghi bằng chữ: "1 thìa" × 2 → "2 thìa". Không bắt đầu bằng số ("1/2 quả", "ít") thì ghi "2 × …".
+  const nhanLuong = (s, n) => {
+    if (n <= 1) return s;
+    const k = s.match(/^(\d+(?:[.,]\d+)?)(?![\d/])\s*(.*)$/);
+    return k ? so(parseFloat(k[1].replace(',', '.')) * n, 1) + (k[2] ? ' ' + k[2] : '') : n + ' × ' + s;
+  };
+  // Cộng nguyên liệu các món (nhân số mẻ) theo mã gốc. Trả {mã: {k, o, dung: [{m, n, q, luong, chu}], chu}}
+  function diCho(ds) {
+    const gop = {};
+    for (const [m, n] of ds) for (const g of m.nguyen_lieu) for (const x of g.ds) (x.k || []).forEach((k, i) => {
+      const o = NL.goc[k];
+      if (!o || o.n === 'an') return;
+      // Dòng gộp nhiều thứ ("Tỏi, ớt băm, nước cốt chanh") không chia được lượng cho từng thứ
+      (gop[k] = gop[k] || {k, o, dung: []}).dung.push({m, n, q: (x.q && x.q[i]) || {}, luong: x.k.length > 1 ? '' : (x.luong || '')});
+    });
+    for (const it of Object.values(gop)) {
+      // Cộng theo đơn vị mọi món đều có (ưu tiên đơn vị của nguyên liệu, rồi g, ml); món không có số thì ghi nguyên chữ
+      const dv = [it.o.dv, 'g', 'ml'].find(u => u && it.dung.every(d => d.q[u] != null)) || it.o.dv;
+      let tong = 0;
+      const le = [];
+      for (const d of it.dung) {
+        const v = dv ? d.q[dv] : null;
+        if (v != null) { tong += v * d.n; d.chu = fmtLuong(v * d.n, dv); }
+        else { d.chu = d.luong ? nhanLuong(d.luong, d.n) : ''; if (d.chu && !le.includes(d.chu)) le.push(d.chu); }
+      }
+      it.chu = [tong ? fmtLuong(tong, dv) : ''].concat(le).filter(Boolean).join(' + ');
+      if (tong && dv === 'g' && it.o.gm) it.chu += ` (khoảng ${so(Math.max(0.5, Math.round(tong / it.o.gm * 2) / 2), 1)} ${it.o.dm})`;
+    }
+    return gop;
+  }
+  // Theo nhóm quầy chợ; trong nhóm: thứ nhiều món dùng trước
+  const nhomCho = gop => NL.nhom.map(([id, ten]) => [id, ten, Object.values(gop).filter(it => it.o.n === id)
+    .sort((a, b) => b.dung.length - a.dung.length || a.o.t.localeCompare(b.o.t, 'vi'))]).filter(r => r[2].length);
+
+  // Món chưa chọn mà phần lớn nguyên liệu chính đã có trong danh sách
+  function goiY(ds) {
+    const co = new Set(), trong = new Set(ds.map(([m]) => m.id));
+    ds.forEach(([m]) => (m.so || []).forEach(k => co.add(k)));
+    return MON.filter(m => !trong.has(m.id) && (m.so || []).length).map(m => {
+      const coSan = m.so.filter(k => co.has(k)), can = m.so.filter(k => !co.has(k));
+      return {m, coSan, can, s: tongW(coSan) / tongW(m.so)};
+    }).filter(r => r.coSan.length && r.s >= 0.35).sort((a, b) => b.s - a.s || a.can.length - b.can.length).slice(0, 4);
+  }
+
+  function chuDiCho() {
+    const ds = dsMai(), dong = ['Đi chợ cho: ' + dsMe(ds).map(([m, me]) => tenMonNgan(m) + (me > 1 ? ' ×' + me + ' mẻ' : '')).join(', ')];
+    for (const [id, ten, its] of nhomCho(diCho(dsMe(ds)))) {
+      const con = its.filter(it => !tich[it.k]);
+      if (!con.length) continue;
+      if (id === 'san') { dong.push('', 'Xem lại trong bếp: ' + con.map(it => it.o.t.toLowerCase()).join(', ')); continue; }
+      dong.push('', ten.toUpperCase());
+      con.forEach(it => dong.push('- ' + it.o.t + (it.chu ? ': ' + it.chu : '')));
+    }
+    return dong.join('\n');
+  }
+
+  function veMai() {
+    const ds = dsMai(), b = $('maiBody');
+    $('maiXoa').hidden = !ds.length;
+    if (!ds.length) {
+      b.innerHTML = `<div class="m-wrap"><header class="m-head"><h2 id="maiT" tabindex="-1">Ngày mai</h2></header>
+        <div class="m-rong"><p>Chưa có món nào cho ngày mai.</p><p>Bấm ${icon('mai')} trên ảnh món, hoặc nút “Thêm vào ngày mai” trong trang món. Trang sẽ cộng nguyên liệu các món thành một danh sách đi chợ.</p>
+        <button type="button" class="btn" data-mai-dong>Xem các món</button></div></div>`;
+      theoDoiMai();
+      return;
+    }
+    const t = {kcal: 0, dam: 0, carb: 0, beo: 0, xo: 0};
+    ds.forEach(([m, an]) => { const v = moiPhan(m); for (const k in t) t[k] += v[k] * an; });
+    const r = tiLe(t), coUoc = ds.some(([m]) => m.nguon_so !== 'kenh');
+    const dong = (cls, ten, g, pc) => `<li><i class="dot ${cls}"></i><span class="k">${ten}</span><b>${so(g, 1)} g</b><span class="pc">${pc == null ? '' : so(pc) + '%'}</span></li>`;
+    const mon = ds.map(([m, an]) => {
+      const v = moiPhan(m), id = esc(m.id), sp = soPhan(m), pt = esc(tenPhan(m)), me = meCan(m, an);
+      // Ghi số mẻ khi nấu cả mẻ nhiều phần (ăn 1 cuốn vẫn cuốn đủ 4) hoặc khi phải nấu gấp đôi trở lên
+      const ghiMe = sp > 1 ? `nấu ${me} mẻ = ${me * sp} ${pt}` : me > 1 ? `nấu ${me} mẻ` : '';
+      return `<li class="rm mm"><a href="#/${encodeURIComponent(m.id)}"><img src="${GOC}${esc(m.anh)}" alt="" decoding="async" width="56" height="70"><span class="gt"><b>${esc(m.ten)}</b><span>${uoc(m) ? '≈' : ''}${so(v.kcal * an)} kcal · đạm ${so(v.dam * an)} g</span></span></a>
+        <button type="button" class="sh-x" data-bo-mai="${id}" aria-label="Bỏ ${esc(m.ten)} khỏi ngày mai">${icon('x')}</button>
+        <div class="mm-ct"><b>Ăn</b><div class="stepper sm" role="group" aria-label="Số ${pt} ăn ngày mai: ${esc(m.ten)}"><button type="button" data-me="${id}" data-d="-1" aria-label="Bớt 1 ${pt}"${an <= 1 ? ' disabled' : ''}>${icon('minus')}</button><output aria-live="polite">${an}</output><button type="button" data-me="${id}" data-d="1" aria-label="Thêm 1 ${pt}"${an >= 30 ? ' disabled' : ''}>${icon('plus')}</button></div><span>${pt}</span>${ghiMe ? `<span class="mm-me">· ${ghiMe}</span>` : ''}</div></li>`;
+    }).join('');
+    const nh = nhomCho(diCho(dsMe(ds))), nhieu = ds.length > 1;
+    const hang = it => {
+      const da = !!tich[it.k];
+      const phu = [it.o.gh, nhieu ? it.dung.map(d => tenMonNgan(d.m) + (d.chu ? ' ' + d.chu : '')).join(' · ') : ''].filter(Boolean).join(' · ');
+      return `<li${da ? ' class="xong"' : ''}><label class="cho"><input type="checkbox" data-tich="${esc(it.k)}"${da ? ' checked' : ''}><span class="ct"><b>${esc(it.o.t)}</b>${phu ? `<span>${esc(phu)}</span>` : ''}</span><span class="cl">${esc(it.chu)}</span></label></li>`;
+    };
+    const cho = nh.filter(x => x[0] !== 'san').map(([, ten, its]) => `<div class="cho-nhom"><h4>${esc(ten)}</h4><ul class="cho-ds">${its.map(hang).join('')}</ul></div>`).join('');
+    const san = nh.find(x => x[0] === 'san');
+    const gy = goiY(ds);
+    b.innerHTML = `<div class="m-wrap">
+      <header class="m-head"><h2 id="maiT" tabindex="-1">Ngày mai</h2><p>${ds.length} món · nguyên liệu cộng sẵn thành danh sách đi chợ</p></header>
+      <div class="m-grid">
+        <section class="m-mon" aria-labelledby="maiMonT"><div class="sec-h"><h3 id="maiMonT">Món</h3></div><p class="goi-y">Bấm − / + theo số phần sẽ ăn. Danh sách đi chợ tính đủ nguyên liệu cho cả mẻ.</p><ul class="rm-ds">${mon}</ul></section>
+        <section class="nl m-tong" aria-labelledby="maiTongT">
+          <div class="nl-top"><h3 id="maiTongT">Cả ngày</h3><p class="nl-me">theo số phần ăn ở mục Món</p></div>
+          <div class="r-xl"></div>
+          <div class="nl-kcal"><span>Năng lượng</span><b>${coUoc ? '≈' : ''}${so(t.kcal)}<small>kcal</small></b></div>
+          <div class="r-l"></div>
+          <div class="nl-cols"><span>% năng lượng</span></div>
+          <ul class="nl-rows">${dong('p', 'Chất đạm', t.dam, r.p)}${dong('c', 'Carb', t.carb, r.c)}${dong('f', 'Chất béo', t.beo, r.f)}${dong('x', 'Chất xơ', t.xo, null)}</ul>
+          <div class="nl-bar" aria-hidden="true"><span class="p" style="flex:${r.p.toFixed(2)}"></span><span class="c" style="flex:${r.c.toFixed(2)}"></span><span class="f" style="flex:${r.f.toFixed(2)}"></span></div>
+          ${coUoc ? '<p class="nl-foot">Có món mà một phần số liệu do Claude ước tính, tổng chỉ để tham khảo.</p>' : ''}
+        </section>
+        <section class="m-cho" aria-labelledby="maiChoT"><div class="sec-h"><h3 id="maiChoT">Đi chợ</h3><span id="choDem"></span></div>
+          <p class="goi-y">Tích những thứ đã mua hoặc nhà có sẵn.${nhieu ? ' Dòng chữ nhỏ ghi món nào cần bao nhiêu.' : ''}</p>
+          ${cho}
+          ${san ? `<details class="cho-san"><summary>${esc(san[1])} (${san[2].length})<small>· xem lại trong bếp</small></summary><ul class="cho-ds">${san[2].map(hang).join('')}</ul></details>` : ''}
+          <div class="cho-act">${navigator.share ? '<button type="button" class="btn" data-gui>Gửi danh sách</button>' : ''}<button type="button" class="btn ghost" data-chep>Chép danh sách</button><button type="button" class="lnk" data-bo-tich>Bỏ tích hết</button></div>
+        </section>
+        ${gy.length ? `<section class="m-goi" aria-labelledby="maiGoiT"><div class="sec-h"><h3 id="maiGoiT">Nấu thêm với đồ đã mua</h3></div><p class="goi-y">Các món này dùng lại phần lớn nguyên liệu chính trong danh sách đi chợ.</p><ul class="rm-ds">${gy.map(g => `<li class="rm"><a href="#/${encodeURIComponent(g.m.id)}"><img src="${GOC}${esc(g.m.anh)}" alt="" loading="lazy" decoding="async" width="56" height="70"><span class="gt"><b>${esc(g.m.ten)}</b><span>Đã có: ${esc(g.coSan.map(tenHo).join(', '))}</span><span>${g.can.length ? 'Mua thêm: ' + esc(g.can.map(tenHo).join(', ')) : 'Không cần mua thêm nguyên liệu chính'}</span></span></a>${nutMai(g.m, 'ibtn')}</li>`).join('')}</ul></section>` : ''}
+      </div>
+    </div>`;
+    demCho();
+    theoDoiMai();
+  }
+  // Tiêu đề lớn "Ngày mai" khuất thì mới hiện chữ trên thanh (tránh hai chữ "Ngày mai" chồng nhau)
+  let quanSatMai = null;
+  function theoDoiMai() {
+    const bar = $('maiBar'), h = $('maiT');
+    if (quanSatMai) quanSatMai.disconnect();
+    if (!('IntersectionObserver' in window) || !h) { bar.classList.add('hien'); return; }
+    quanSatMai = new IntersectionObserver(es => { bar.classList.toggle('hien', !es[0].isIntersecting); }, {root: $('mai'), rootMargin: '-64px 0px 0px 0px'});
+    quanSatMai.observe(h);
+  }
+  function demCho() {
+    const hop = [...$('maiBody').querySelectorAll('.cho-nhom [data-tich]')], el = $('choDem');
+    const con = hop.filter(x => !x.checked).length;
+    if (el) el.textContent = con ? `còn ${con} / ${hop.length} thứ` : 'đã đủ hết';
+  }
+  // Món dùng chung nguyên liệu (cuối trang món)
+  function veGiong(m) {
+    const gi = giongMon(m);
+    if (!gi.length) return '';
+    return `<section class="giong" aria-labelledby="giongT"><div class="sec-h"><h3 id="giongT">Món dùng chung nguyên liệu</h3></div><p class="goi-y">Mua một lần, nấu được nhiều món.</p><ul class="rm-ds">${gi.map(r => `<li class="rm"><a href="#/${encodeURIComponent(r.m.id)}"><img src="${GOC}${esc(r.m.anh)}" alt="" loading="lazy" decoding="async" width="56" height="70"><span class="gt"><b>${esc(r.m.ten)}</b><span>Chung: ${esc(r.chung.map(tenHo).join(', '))}</span></span><span class="gk">${uoc(r.m) ? '≈' : ''}${so(moiPhan(r.m).kcal)} kcal</span></a>${nutMai(r.m, 'ibtn')}</li>`).join('')}</ul></section>`;
+  }
+
+  $('mai').addEventListener('click', e => {
+    const me = e.target.closest('[data-me]');
+    if (me) {
+      const id = me.dataset.me, d = Number(me.dataset.d);
+      mai[id] = Math.max(1, Math.min(30, (mai[id] || 1) + d));
+      ghi('mai', mai); veMai(); veFab();
+      const lai = $('maiBody').querySelector(`[data-me="${CSS.escape(id)}"][data-d="${d}"]`);
+      (lai && !lai.disabled ? lai : $('maiBody').querySelector(`[data-me="${CSS.escape(id)}"]:not(:disabled)`)).focus();
+      return;
+    }
+    const bo = e.target.closest('[data-bo-mai]');
+    if (bo) {
+      delete mai[bo.dataset.boMai]; ghi('mai', mai);
+      dongBoMai(); veMai();
+      ($('maiBody').querySelector('[data-bo-mai]') || $('maiT')).focus();
+      return;
+    }
+    if (e.target.closest('[data-mai-dong]')) { $('maiBack').click(); return; }
+    if (e.target.closest('[data-bo-tich]')) { for (const k in tich) delete tich[k]; ghi('mai-tich', tich); veMai(); return; }
+    if (e.target.closest('[data-gui]')) { navigator.share({title: 'Đi chợ', text: chuDiCho()}).catch(() => {}); return; }
+    const chep = e.target.closest('[data-chep]');
+    if (chep) {
+      const xong = ok => { chep.textContent = ok ? 'Đã chép' : 'Không chép được'; setTimeout(() => { chep.textContent = 'Chép danh sách'; }, 2000); };
+      (navigator.clipboard ? navigator.clipboard.writeText(chuDiCho()) : Promise.reject()).then(() => xong(true), () => xong(false));
+    }
+  });
+  $('mai').addEventListener('change', e => {
+    const x = e.target.closest('[data-tich]');
+    if (!x) return;
+    if (x.checked) tich[x.dataset.tich] = 1; else delete tich[x.dataset.tich];
+    ghi('mai-tich', tich);
+    x.closest('li').classList.toggle('xong', x.checked);
+    demCho();
+  });
+  $('maiBack').addEventListener('click', () => {
+    if ($('mai').hidden) return;
+    if (tuTrang()) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); theoHash(); }
+  });
+  // Xóa hết: bấm 2 lần (không dùng hộp thoại xác nhận của trình duyệt)
+  let chacXoa = 0;
+  $('maiXoa').addEventListener('click', () => {
+    const b = $('maiXoa');
+    if (!chacXoa) {
+      b.textContent = 'Bấm lần nữa để xóa';
+      chacXoa = setTimeout(() => { chacXoa = 0; b.textContent = 'Xóa hết'; }, 3000);
+      return;
+    }
+    clearTimeout(chacXoa); chacXoa = 0; b.textContent = 'Xóa hết';
+    for (const k in mai) delete mai[k];
+    for (const k in tich) delete tich[k];
+    ghi('mai', mai); ghi('mai-tich', tich);
+    dongBoMai(); veMai(); $('maiT').focus();
+  });
+
   // ===== Điều hướng theo # =====
+  // #/<id món>, #/<id món>/nau, #/ngay-mai. Trang món mở từ Ngày mai thì nằm đè lên Ngày mai (quay lại vẫn giữ chỗ cuộn).
   function theoHash() {
-    const mm = location.hash.match(/^#\/([^/]+)(\/nau)?$/);
-    const m = mm ? MON.find(x => x.id === decodeURIComponent(mm[1])) : null;
+    const laMai = location.hash === '#/ngay-mai';
+    const mm = laMai ? null : location.hash.match(/^#\/([^/]+)(\/nau)?$/);
+    const m = mm ? MON_ID[decodeURIComponent(mm[1])] || null : null;
+    // dangXem: nút quay lại của trang món ẩn trang trước khi gọi history.back(), nên phải tính cả nó
+    const dangMo = !!dangXem || !$('view').hidden || !$('mai').hidden;
+    if (!dangMo && (m || laMai)) cuonCu = window.scrollY;
+    let dongId = null;
+    if (laMai) {
+      const moi = $('mai').hidden;
+      veMai();
+      $('mai').hidden = false;
+      if (moi) { $('mai').scrollTop = 0; $('maiT').focus({preventScroll: true}); }
+      document.title = 'Ngày mai · Công thức healthy';
+    } else if (!m) $('mai').hidden = true;
     if (m) {
       const moi = $('view').hidden;
-      if (moi) cuonCu = window.scrollY;
       if (dangXem !== m) { dangXem = m; veChiTiet(m); $('view').scrollTop = 0; }
-      if (moi) {
-        $('view').hidden = false;
-        document.body.classList.add('khoa');
-        $('dTitle').focus({preventScroll: true});
-      }
+      if (moi) { $('view').hidden = false; $('dTitle').focus({preventScroll: true}); }
       document.title = m.ten + ' · Công thức healthy';
       if (mm[2]) { if ($('cook').hidden) moNau(m); }
       else if (!$('cook').hidden) dongNau();
     } else {
       if (!$('cook').hidden) dongNau();
       if (dangXem) {
-        const id = dangXem.id;
+        dongId = dangXem.id;
         dangXem = null;
         if (quanSat) quanSat.disconnect();
         $('view').hidden = true;
-        document.body.classList.remove('khoa');
-        document.title = 'Công thức healthy';
-        window.scrollTo(0, cuonCu);
-        const a = document.querySelector(`.card > a[href="#/${CSS.escape(encodeURIComponent(id))}"]`);
-        if (a) a.focus({preventScroll: true});
       }
+    }
+    const mo = !$('view').hidden || !$('mai').hidden;
+    document.body.classList.toggle('khoa', mo);
+    if (!mo && dangMo) {
+      document.title = 'Công thức healthy';
+      window.scrollTo(0, cuonCu);
+      const a = dongId && document.querySelector(`.card > a[href="#/${CSS.escape(encodeURIComponent(dongId))}"]`);
+      const ve = a || (!$('maiFab').hidden && $('maiFab'));
+      if (ve) ve.focus({preventScroll: true});
     }
   }
   window.addEventListener('popstate', theoHash);
@@ -884,13 +1309,16 @@ ol.buoc{list-style:none;margin:0;padding:0}
       else if (e.key === 'ArrowLeft') buoc(-1);
       return;
     }
-    if (e.key === 'Escape' && dangXem && !(dlg.open)) $('vBack').click();
+    if (e.key !== 'Escape' || dlg.open) return;
+    if (dangXem) $('vBack').click();
+    else if (!$('mai').hidden) $('maiBack').click();
   });
 
   const kenhTen = Object.keys(D.kenh).map(k => `<a href="${esc(D.kenh[k].link)}" target="_blank" rel="noopener">${esc(D.kenh[k].ten)}</a>`).join(', ');
   $('foot').innerHTML = 'Nguồn công thức: ' + kenhTen + '. Trang lưu để tự nấu.<br>Cập nhật ' + esc(D.cap_nhat || '') + '.';
 
   capNhat();
+  veFab();
   theoHash();
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
