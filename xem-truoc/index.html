@@ -611,7 +611,16 @@ ol.buoc{list-style:none;margin:0;padding:0}
   dlg.addEventListener('click', e => { if (e.target === dlg) dongDlg(); });
 
   // ===== Chi tiết món =====
-  let dangXem = null, cuonCu = 0, quaTrong = false;
+  let dangXem = null, cuonCu = 0;
+  // Đi trong trang bằng pushState có đánh dấu {app:true}; nút quay lại chỉ gọi history.back() khi bước trước là của trang này.
+  const diToi = h => { history.pushState({app: true}, '', h); theoHash(); };
+  const tuTrang = () => !!(history.state && history.state.app);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    diToi(a.getAttribute('href'));
+  });
 
   function veNhan(m, doi) {
     const n = soPhan(m), v = moiPhan(m), t = m.tong, r = tiLe(v), pt = esc(m.phan_ten);
@@ -729,18 +738,20 @@ ol.buoc{list-style:none;margin:0;padding:0}
     if (s) s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') !== 'true');
   });
   $('view').addEventListener('click', e => {
-    if (e.target.closest('[data-nau]') && dangXem) location.hash = '#/' + encodeURIComponent(dangXem.id) + '/nau';
+    if (e.target.closest('[data-nau]') && dangXem && $('cook').hidden) diToi('#/' + encodeURIComponent(dangXem.id) + '/nau');
   });
   $('vStar').addEventListener('click', () => {
     if (!dangXem) return;
     doiSao(dangXem.id); datSaoChiTiet(); capNhat();
   });
   $('vBack').addEventListener('click', () => {
-    if (quaTrong && history.length > 1) history.back(); else location.hash = '';
+    if ($('view').hidden) return;
+    if (tuTrang()) { $('view').hidden = true; history.back(); }
+    else { history.replaceState(null, '', location.pathname + location.search); theoHash(); }
   });
 
   // ===== Nấu từng bước =====
-  const nau = {m: null, i: 0, khoa: null, tuTrong: false};
+  const nau = {m: null, i: 0, khoa: null};
   async function giuSang() {
     try {
       if ('wakeLock' in navigator && !nau.khoa) {
@@ -781,10 +792,13 @@ ol.buoc{list-style:none;margin:0;padding:0}
   }
   function dongNau() { $('cook').hidden = true; thaSang(); }
   function raNau() {
-    if (nau.tuTrong && history.length > 1) history.back();
-    else if (dangXem) location.hash = '#/' + encodeURIComponent(dangXem.id);
+    if ($('cook').hidden) return;
+    dongNau();
+    if (tuTrang()) history.back();
+    else if (dangXem) { history.replaceState(null, '', '#/' + encodeURIComponent(dangXem.id)); theoHash(); }
   }
   function buoc(h) {
+    if ($('cook').hidden) return;
     const tong = nau.m.cach_lam.length;
     if (h > 0 && nau.i === tong - 1) { raNau(); return; }
     const moi = Math.max(0, Math.min(tong - 1, nau.i + h));
@@ -822,13 +836,14 @@ ol.buoc{list-style:none;margin:0;padding:0}
         $('dTitle').focus({preventScroll: true});
       }
       document.title = m.ten + ' · Công thức healthy';
-      if (mm[2]) { if ($('cook').hidden) { nau.tuTrong = quaTrong; moNau(m); } }
+      if (mm[2]) { if ($('cook').hidden) moNau(m); }
       else if (!$('cook').hidden) dongNau();
     } else {
       if (!$('cook').hidden) dongNau();
       if (dangXem) {
         const id = dangXem.id;
         dangXem = null;
+        if (quanSat) quanSat.disconnect();
         $('view').hidden = true;
         document.body.classList.remove('khoa');
         document.title = 'Công thức healthy';
@@ -838,7 +853,8 @@ ol.buoc{list-style:none;margin:0;padding:0}
       }
     }
   }
-  window.addEventListener('hashchange', () => { quaTrong = true; theoHash(); });
+  window.addEventListener('popstate', theoHash);
+  window.addEventListener('hashchange', theoHash);
   document.addEventListener('keydown', e => {
     if (!$('cook').hidden) {
       if (e.key === 'Escape') { e.preventDefault(); raNau(); }
