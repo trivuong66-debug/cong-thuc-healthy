@@ -1,0 +1,31 @@
+// Cho phép mở trang khi không có mạng (điện thoại ở bếp, mất sóng).
+// tao_web.py thay 3b0d31ba3a mỗi lần dựng để máy lấy bản mới.
+const BAN = 'cong-thuc-3b0d31ba3a';
+const TEP = ['./', 'index.html', 'mon.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].concat(["anh/3892.jpg", "anh/3893.jpg", "anh/3894.jpg", "anh/3895.jpg", "anh/3896.jpg", "anh/3897.jpg", "anh/3898.jpg", "anh/3899.jpg", "anh/3900.jpg", "anh/3901.jpg", "anh/3902.jpg", "anh/3903.jpg", "anh/3904.jpg", "anh/3905.jpg", "anh/3906.jpg", "anh/3907.jpg", "anh/3908.jpg", "anh/3909.jpg", "anh/3910.jpg"]);
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(BAN).then(c => c.addAll(TEP)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k !== BAN).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  // Ảnh: lấy trong máy trước. Trang và dữ liệu: lấy mạng trước, mất mạng thì dùng bản đã lưu.
+  if (u.pathname.includes('/anh/')) {
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    return;
+  }
+  e.respondWith(
+    fetch(e.request).then(r => {
+      const sao = r.clone();
+      caches.open(BAN).then(c => c.put(e.request, sao));
+      return r;
+    }).catch(() => caches.match(e.request, {ignoreSearch: true}))
+  );
+});

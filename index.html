@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Công thức healthy</title>
+<meta name="description" content="Sổ công thức món healthy kèm calo và macro, lưu từ các video anh gửi vào Telegram.">
+<meta name="theme-color" content="#2f6f4e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Công thức">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface-2:#f1ede5; --ink:#1d2621; --muted:#66706a; --line:#e4ded3;
+  --accent:#2f6f4e; --accent-ink:#ffffff; --accent-soft:#e2efe6;
+  --p:#2b8a6e; --c:#d99a2b; --f:#d2694d; --x:#7a8a3a;
+  --warn-bg:#fdf3dc; --warn-ink:#7a5410; --warn-line:#f0dca8;
+  --shadow:0 1px 2px rgba(29,38,33,.06),0 4px 14px rgba(29,38,33,.06);
+  --r:16px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121614; --surface:#1a201d; --surface-2:#222a26; --ink:#e7ede9; --muted:#9aa59f; --line:#2c3531;
+    --accent:#6cc497; --accent-ink:#0f1a14; --accent-soft:#1f3329;
+    --p:#5cc5a4; --c:#e8b65a; --f:#ec8c72; --x:#b3c46a;
+    --warn-bg:#2e2615; --warn-ink:#f0d08c; --warn-line:#4a3c1e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121614; --surface:#1a201d; --surface-2:#222a26; --ink:#e7ede9; --muted:#9aa59f; --line:#2c3531;
+  --accent:#6cc497; --accent-ink:#0f1a14; --accent-soft:#1f3329;
+  --p:#5cc5a4; --c:#e8b65a; --f:#ec8c72; --x:#b3c46a;
+  --warn-bg:#2e2615; --warn-ink:#f0d08c; --warn-line:#4a3c1e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* Đầu trang */
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{padding-top:14px;padding-bottom:10px}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+.count{color:var(--muted);font-size:13px;white-space:nowrap}
+.search{margin-top:10px;position:relative}
+.search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 40px 0 40px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg{position:absolute;left:12px;top:12px;width:20px;height:20px;color:var(--muted)}
+.search .clear{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;border-radius:8px;color:var(--muted);cursor:pointer;display:none}
+.search.has .clear{display:block}
+
+.filters{padding:8px 0 4px;display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chip .n{opacity:.6;margin-left:4px;font-size:12px}
+.tools{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0 2px}
+.tools select{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 8px;max-width:60%}
+.star-toggle{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px}
+.star-toggle[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+
+/* Lưới món */
+main{padding:16px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}}
+.card{position:relative;background:var(--surface);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;border:0;padding:0;text-align:left;transition:transform .15s ease}
+.card:hover{transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card .img{aspect-ratio:4/5;background:var(--surface-2);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block}
+.badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+.star{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:18px;line-height:34px;text-align:center;cursor:pointer}
+.star.on{background:var(--c);color:#1d1406}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:15px;line-height:1.3;margin:0;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.kcal{display:flex;align-items:baseline;gap:4px}
+.kcal b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.kcal span{color:var(--muted);font-size:12px}
+.macros{display:flex;gap:10px;font-size:12px;color:var(--muted)}
+.macros i{font-style:normal;font-weight:600}
+.macros .mp i{color:var(--p)} .macros .mc i{color:var(--c)} .macros .mf i{color:var(--f)}
+.bar{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--surface-2)}
+.bar span{display:block;height:100%}
+.empty{text-align:center;color:var(--muted);padding:48px 16px}
+
+/* Chi tiết món */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+.sheet.open{display:block}
+.sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.icon-btn{height:40px;min-width:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
+.sheet-bar .t{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail{max-width:1000px;margin:0 auto;padding:16px 16px 56px;display:grid;gap:20px}
+@media (min-width:860px){.detail{grid-template-columns:340px 1fr;align-items:start}.detail .side{position:sticky;top:76px}}
+.hero{border-radius:var(--r);overflow:hidden;background:var(--surface-2);aspect-ratio:4/3;margin:0 auto;width:100%}
+@media (min-width:860px){.hero{aspect-ratio:9/16;max-height:none}}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.d-title{font-size:24px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.src{font-size:13px;color:var(--muted)}
+.panel{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.panel h2{font-size:16px;margin:0 0 12px;font-weight:700}
+.n-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.n-kcal b{font-size:36px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.n-kcal span{color:var(--muted);margin-left:6px}
+.stepper{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.stepper button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);font-size:18px;cursor:pointer;color:var(--ink)}
+.stepper output{min-width:24px;text-align:center;font-weight:700;color:var(--ink);font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 12px}
+.stat{background:var(--surface-2);border-radius:12px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:18px;font-weight:700}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.p b{color:var(--p)} .stat.c b{color:var(--c)} .stat.f b{color:var(--f)} .stat.x b{color:var(--x)}
+.bar.big{height:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.batch{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.note{margin-top:12px;font-size:13px;border-radius:12px;padding:10px 12px;background:var(--surface-2);color:var(--muted)}
+.note.warn{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+.note b{color:inherit}
+.ing h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:14px 0 6px;font-weight:600}
+.ing h3:first-child{margin-top:0}
+.ing ul{list-style:none;margin:0;padding:0}
+.ing li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ing li:last-child{border-bottom:0}
+.ing .nm{font-weight:500}
+.ing .qty{grid-column:1;color:var(--muted);font-size:13px}
+.ing .kc{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ing .sum{display:flex;justify-content:space-between;padding-top:10px;margin-top:4px;border-top:2px solid var(--line);font-weight:600}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+ol.steps li.done{color:var(--muted);text-decoration:line-through}
+ol.steps li.done::before{content:"✓";background:var(--accent);color:var(--accent-ink)}
+.hint{font-size:12px;color:var(--muted);margin:-6px 0 8px}
+.tips{margin:0;padding-left:18px}
+.tips li{margin:4px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 16px 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="title-row">
+      <h1>Công thức healthy</h1>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">Tìm món</label>
+      <input id="q" type="search" placeholder="Tìm món, nguyên liệu… (vd: tôm, nồi chiên)" autocomplete="off">
+      <button class="clear" id="clearQ" aria-label="Xóa ô tìm">✕</button>
+    </div>
+    <div class="filters">
+      <div class="chips" id="fLoai" role="group" aria-label="Loại món"></div>
+      <div class="chips" id="fDam" role="group" aria-label="Đạm chính"></div>
+      <div class="chips" id="fNau" role="group" aria-label="Cách nấu"></div>
+      <div class="tools">
+        <label class="sr" for="sort">Sắp xếp</label>
+        <select id="sort">
+          <option value="moi">Mới lưu trước</option>
+          <option value="kcal">Ít kcal nhất</option>
+          <option value="dam">Nhiều đạm nhất</option>
+          <option value="tile">Nhiều đạm / kcal nhất</option>
+        </select>
+        <button class="star-toggle" id="onlyStar" aria-pressed="false">★ Đã đánh dấu</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Không có món nào khớp. Thử bỏ bớt bộ lọc.</p>
+</main>
+<footer id="foot"></footer>
+
+<section class="sheet" id="sheet" aria-modal="true" role="dialog" aria-labelledby="dTitle">
+  <div class="sheet-bar">
+    <button class="icon-btn" id="back" aria-label="Quay lại danh sách">← <span>Danh sách</span></button>
+    <div class="t" id="barTitle"></div>
+    <button class="icon-btn" id="dStar" aria-label="Đánh dấu món">☆</button>
+  </div>
+  <div class="detail" id="detail"></div>
+</section>
+
+<script src="mon.js"></script>
+<script>
+(function(){
+  var D = window.MON_DATA || {mon:[], kenh:{}};
+  var MON = D.mon;
+  var $ = function(id){ return document.getElementById(id); };
+
+  // Lưu tạm trên máy (đánh dấu sao, cách sắp xếp, số phần đã chọn). Lỗi thì bỏ qua.
+  function doc(k, mac){ try{ var v = localStorage.getItem('ct-'+k); return v ? JSON.parse(v) : mac; }catch(e){ return mac; } }
+  function ghi(k, v){ try{ localStorage.setItem('ct-'+k, JSON.stringify(v)); }catch(e){} }
+
+  var sao = doc('sao', {});
+  var chiaRieng = doc('chia', {});
+  var st = {q:'', loai:'', dam:'', nau:'', sort: doc('sort','moi'), chiSao:false};
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function boDau(s){ return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase(); }
+  function so(x, le){ var n = Math.round(x * Math.pow(10, le||0)) / Math.pow(10, le||0); return String(n).replace('.', ','); }
+
+  function soPhan(m){ return m.chia_duoc && chiaRieng[m.id] ? chiaRieng[m.id] : m.so_phan; }
+  function moiPhan(m){
+    var n = soPhan(m), t = m.tong;
+    return {kcal:t.kcal/n, dam:t.dam/n, carb:t.carb/n, beo:t.beo/n, xo:t.xo/n};
+  }
+  function tiLe(v){
+    var p = v.dam*4, c = v.carb*4, f = v.beo*9, s = p+c+f || 1;
+    return {p:p/s*100, c:c/s*100, f:f/s*100};
+  }
+  function thanhBar(v, lon){
+    var r = tiLe(v);
+    return '<div class="bar'+(lon?' big':'')+'" aria-hidden="true"><span style="width:'+r.p+'%;background:var(--p)"></span><span style="width:'+r.c+'%;background:var(--c)"></span><span style="width:'+r.f+'%;background:var(--f)"></span></div>';
+  }
+  function nhanNguon(m){
+    if (m.nguon_so === 'uoc-tinh') return 'Claude ước tính';
+    if (m.nguon_so === 'kenh-kcal') return 'Macro ước tính';
+    return '';
+  }
+  function chuMoiPhan(m){
+    var n = soPhan(m);
+    if (n === 1) return m.phan_ten === 'phần' ? 'cả phần' : '1 ' + m.phan_ten;
+    return '/ ' + m.phan_ten;
+  }
+
+  // Chỉ mục tìm kiếm (không dấu)
+  MON.forEach(function(m){
+    var chu = [m.ten, m.loai, m.dam_chinh, m.cach_nau];
+    m.nguyen_lieu.forEach(function(g){ g.ds.forEach(function(x){ chu.push(x.ten); }); });
+    m._tim = boDau(chu.join(' '));
+  });
+
+  function demTheo(truong, gt){ return MON.filter(function(m){ return m[truong] === gt; }).length; }
+  function veChips(el, truong, ds){
+    var html = '<button class="chip" data-v="" aria-pressed="true">Tất cả</button>';
+    ds.forEach(function(v){ html += '<button class="chip" data-v="'+esc(v)+'" aria-pressed="false">'+esc(v)+'<span class="n">'+demTheo(truong, v)+'</span></button>'; });
+    el.innerHTML = html;
+    el.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      st[el.dataset.k] = b.dataset.v;
+      [].forEach.call(el.children, function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      veLuoi();
+    });
+  }
+  function giaTri(truong, thuTu){
+    var co = {}; MON.forEach(function(m){ co[m[truong]] = 1; });
+    return thuTu.filter(function(v){ return co[v]; }).concat(Object.keys(co).filter(function(v){ return thuTu.indexOf(v) < 0; }));
+  }
+  $('fLoai').dataset.k = 'loai'; $('fDam').dataset.k = 'dam'; $('fNau').dataset.k = 'nau';
+  veChips($('fLoai'), 'loai', giaTri('loai', ['Món chính','Làm sẵn ăn dần','Bánh & ăn vặt','Đồ uống']));
+  veChips($('fDam'), 'dam_chinh', giaTri('dam_chinh', ['Gà','Tôm','Cá','Không thịt']));
+  veChips($('fNau'), 'cach_nau', giaTri('cach_nau', ['Nồi chiên','Hấp','Nấu / luộc','Cuốn','Xay']));
+
+  function locMon(){
+    var q = boDau(st.q.trim());
+    var tu = q ? q.split(/\s+/) : [];
+    var ds = MON.filter(function(m){
+      if (st.loai && m.loai !== st.loai) return false;
+      if (st.dam && m.dam_chinh !== st.dam) return false;
+      if (st.nau && m.cach_nau !== st.nau) return false;
+      if (st.chiSao && !sao[m.id]) return false;
+      for (var i=0;i<tu.length;i++) if (m._tim.indexOf(tu[i]) < 0) return false;
+      return true;
+    });
+    var k = st.sort;
+    ds.sort(function(a,b){
+      var A = moiPhan(a), B = moiPhan(b);
+      if (k === 'kcal') return A.kcal - B.kcal;
+      if (k === 'dam') return B.dam - A.dam;
+      if (k === 'tile') return (b.tong.dam/b.tong.kcal) - (a.tong.dam/a.tong.kcal);
+      return Math.max.apply(null, b.tin) - Math.max.apply(null, a.tin);
+    });
+    return ds;
+  }
+
+  function veLuoi(){
+    var ds = locMon();
+    $('count').textContent = ds.length === MON.length ? MON.length + ' món' : ds.length + ' / ' + MON.length + ' món';
+    $('empty').hidden = ds.length > 0;
+    $('grid').innerHTML = ds.map(function(m){
+      var v = moiPhan(m), nh = nhanNguon(m);
+      return '<article class="card" tabindex="0" data-id="'+m.id+'" aria-label="'+esc(m.ten)+'">' +
+        '<div class="img"><img loading="lazy" src="'+esc(m.anh)+'" alt=""></div>' +
+        (nh ? '<span class="badge">'+nh+'</span>' : '') +
+        '<button class="star'+(sao[m.id]?' on':'')+'" data-sao="'+m.id+'" aria-label="Đánh dấu">'+(sao[m.id]?'★':'☆')+'</button>' +
+        '<div class="body"><h3>'+esc(m.ten)+'</h3>' +
+        '<div class="kcal"><b>'+so(v.kcal)+'</b><span>kcal '+esc(chuMoiPhan(m))+'</span></div>' +
+        '<div class="macros"><span class="mp">Đạm <i>'+so(v.dam)+'g</i></span><span class="mc">Carb <i>'+so(v.carb)+'g</i></span><span class="mf">Béo <i>'+so(v.beo)+'g</i></span></div>' +
+        thanhBar(v) + '</div></article>';
+    }).join('');
+  }
+
+  $('grid').addEventListener('click', function(e){
+    var s = e.target.closest('[data-sao]');
+    if (s){ e.stopPropagation(); doiSao(s.dataset.sao); veLuoi(); return; }
+    var c = e.target.closest('.card'); if (c) location.hash = '#/' + c.dataset.id;
+  });
+  $('grid').addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')){ e.preventDefault(); location.hash = '#/' + e.target.dataset.id; }
+  });
+  function doiSao(id){ if (sao[id]) delete sao[id]; else sao[id] = 1; ghi('sao', sao); }
+
+  var q = $('q');
+  q.addEventListener('input', function(){ st.q = q.value; $('searchBox').classList.toggle('has', !!q.value); veLuoi(); });
+  $('clearQ').addEventListener('click', function(){ q.value=''; st.q=''; $('searchBox').classList.remove('has'); veLuoi(); q.focus(); });
+  $('sort').value = st.sort;
+  $('sort').addEventListener('change', function(){ st.sort = this.value; ghi('sort', st.sort); veLuoi(); });
+  $('onlyStar').addEventListener('click', function(){ st.chiSao = !st.chiSao; this.setAttribute('aria-pressed', st.chiSao); veLuoi(); });
+
+  // ===== Chi tiết =====
+  var dangXem = null, cuonCu = 0;
+  function veChiTiet(m){
+    var v = moiPhan(m), n = soPhan(m), t = m.tong, r = tiLe(v);
+    var kenh = D.kenh[m.kenh] || {};
+    var videoBtn = m.video.map(function(u, i){
+      return '<a class="btn'+(i?' ghost':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">▶ '+(m.video.length>1?'Video '+(i+1):'Xem video gốc')+'</a>';
+    }).join('');
+    var tongNL = 0;
+    var nl = m.nguyen_lieu.map(function(g){
+      return (g.nhom ? '<h3>'+esc(g.nhom)+'</h3>' : '') + '<ul>' + g.ds.map(function(x){
+        tongNL += x.kcal;
+        return '<li><span class="nm">'+esc(x.ten)+'</span>'+(x.luong?'<span class="qty">'+esc(x.luong)+'</span>':'')+'<span class="kc">'+so(x.kcal,1)+' kcal</span></li>';
+      }).join('') + '</ul>';
+    }).join('');
+    var ghiChu = '';
+    if (m.nguon_so === 'uoc-tinh') ghiChu = '<div class="note warn"><b>Số liệu do Claude ước tính.</b> '+esc(m.ghi_chu_so||'')+'</div>';
+    else if (m.nguon_so === 'kenh-kcal') ghiChu = '<div class="note warn"><b>Calo theo kênh, macro do Claude tính thêm.</b> '+esc(m.ghi_chu_so||'')+'</div>';
+    else ghiChu = '<div class="note">Số liệu theo mô tả video của kênh (USDA + bao bì, sai số khoảng ±10–20 kcal).'+(m.ghi_chu_so?' '+esc(m.ghi_chu_so):'')+'</div>';
+
+    var chia = '';
+    if (m.chia_duoc){
+      chia = '<div class="stepper" role="group" aria-label="Chia mẻ"><span>Chia mẻ thành</span><button data-buoc="-1" aria-label="Bớt 1">−</button><output>'+n+'</output><button data-buoc="1" aria-label="Thêm 1">+</button><span>'+esc(m.phan_ten)+'</span></div>';
+    } else if (n > 1){
+      chia = '<div class="stepper"><span>Cả mẻ ra '+n+' '+esc(m.phan_ten)+'</span></div>';
+    }
+    var nhanPhan = n === 1 ? (m.phan_ten === 'phần' ? 'cả phần ăn' : '1 ' + m.phan_ten) : 'mỗi ' + m.phan_ten;
+
+    $('detail').innerHTML =
+      '<div class="side">' +
+        '<div class="hero"><img src="'+esc(m.anh)+'" alt="'+esc(m.ten)+'"></div>' +
+        '<div class="links">'+videoBtn+'</div>' +
+      '</div>' +
+      '<div class="main" style="display:grid;gap:16px">' +
+        '<div><h2 class="d-title" id="dTitle">'+esc(m.ten)+'</h2>' +
+          '<div class="tags"><span class="tag">'+esc(m.loai)+'</span><span class="tag">'+esc(m.dam_chinh)+'</span><span class="tag">'+esc(m.cach_nau)+'</span></div>' +
+          '<div class="src">Kênh: '+(kenh.link?'<a href="'+esc(kenh.link)+'" target="_blank" rel="noopener">'+esc(kenh.ten)+'</a>':esc(kenh.ten||''))+' · lưu ngày '+esc(m.luu_ngay.split('-').reverse().join('/'))+'</div></div>' +
+        '<section class="panel" aria-label="Dinh dưỡng">' +
+          '<div class="n-head"><div class="n-kcal"><b>'+so(v.kcal)+'</b><span>kcal '+esc(nhanPhan)+'</span></div>'+chia+'</div>' +
+          '<div class="stats">' +
+            '<div class="stat p"><b>'+so(v.dam,1)+'g</b><span>Đạm</span></div>' +
+            '<div class="stat c"><b>'+so(v.carb,1)+'g</b><span>Carb</span></div>' +
+            '<div class="stat f"><b>'+so(v.beo,1)+'g</b><span>Béo</span></div>' +
+            '<div class="stat x"><b>'+so(v.xo,1)+'g</b><span>Xơ</span></div>' +
+          '</div>' + thanhBar(v, true) +
+          '<div class="legend"><span><i style="background:var(--p)"></i>Đạm '+so(r.p)+'%</span><span><i style="background:var(--c)"></i>Carb '+so(r.c)+'%</span><span><i style="background:var(--f)"></i>Béo '+so(r.f)+'%</span><span>'+so(t.dam/t.kcal*100,1)+'g đạm / 100 kcal</span></div>' +
+          (n > 1 ? '<div class="batch">Cả mẻ: <b>'+so(t.kcal)+' kcal</b> · đạm '+so(t.dam,1)+'g · carb '+so(t.carb,1)+'g · béo '+so(t.beo,1)+'g</div>' : '') +
+          ghiChu +
+        '</section>' +
+        '<section class="panel ing" aria-label="Nguyên liệu"><h2>Nguyên liệu</h2>' + nl +
+          '<div class="sum"><span>Tổng</span><span>'+so(tongNL)+' kcal</span></div></section>' +
+        '<section class="panel" aria-label="Cách làm"><h2>Cách làm</h2><p class="hint">Chạm vào bước đã làm để gạch đi.</p><ol class="steps">' +
+          m.cach_lam.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('') + '</ol></section>' +
+        (m.meo && m.meo.length ? '<section class="panel"><h2>Ghi chú</h2><ul class="tips">'+m.meo.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul></section>' : '') +
+      '</div>';
+    $('barTitle').textContent = m.ten;
+    $('dStar').textContent = sao[m.id] ? '★' : '☆';
+  }
+
+  $('detail').addEventListener('click', function(e){
+    var b = e.target.closest('[data-buoc]');
+    if (b && dangXem){
+      var n = Math.max(1, Math.min(30, soPhan(dangXem) + Number(b.dataset.buoc)));
+      if (n === dangXem.so_phan) delete chiaRieng[dangXem.id]; else chiaRieng[dangXem.id] = n;
+      ghi('chia', chiaRieng);
+      var y = $('sheet').scrollTop; veChiTiet(dangXem); $('sheet').scrollTop = y; veLuoi();
+      return;
+    }
+    var li = e.target.closest('ol.steps li'); if (li) li.classList.toggle('done');
+  });
+  $('dStar').addEventListener('click', function(){ if (!dangXem) return; doiSao(dangXem.id); this.textContent = sao[dangXem.id] ? '★' : '☆'; veLuoi(); });
+  $('back').addEventListener('click', function(){
+    if (history.length > 1 && window._tuDanhSach) history.back(); else location.hash = '';
+  });
+
+  function theoHash(){
+    var id = decodeURIComponent((location.hash.match(/^#\/(.+)$/) || [])[1] || '');
+    var m = MON.filter(function(x){ return x.id === id; })[0];
+    if (m){
+      if (!dangXem) cuonCu = window.scrollY;
+      dangXem = m; veChiTiet(m);
+      $('sheet').classList.add('open'); $('sheet').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      document.title = m.ten + ' · Công thức healthy';
+    } else {
+      dangXem = null; $('sheet').classList.remove('open');
+      document.body.style.overflow = '';
+      document.title = 'Công thức healthy';
+      window.scrollTo(0, cuonCu);
+    }
+  }
+  window.addEventListener('hashchange', function(){ window._tuDanhSach = true; theoHash(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && dangXem) $('back').click(); });
+
+  var kenhTen = Object.keys(D.kenh).map(function(k){ var x = D.kenh[k]; return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.ten)+'</a>'; }).join(', ');
+  $('foot').innerHTML = 'Công thức lấy từ video của kênh ' + kenhTen + '. Trang lưu để tự nấu.<br>Cập nhật ' + esc(D.cap_nhat || '') + '.';
+
+  veLuoi(); theoHash();
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:'){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
