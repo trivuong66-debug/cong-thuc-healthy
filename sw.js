@@ -1,6 +1,6 @@
 // Cho phép mở trang khi không có mạng (điện thoại ở bếp, mất sóng).
-// tao_web.py thay 4a47bc7b6a mỗi lần dựng để máy lấy bản mới.
-const BAN = 'cong-thuc-4a47bc7b6a';
+// tao_web.py thay 3ec1633c16 mỗi lần dựng để máy lấy bản mới.
+const BAN = 'cong-thuc-3ec1633c16';
 const TEP = ['./', 'index.html', 'mon.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].concat(["anh/3892.jpg", "anh/3893.jpg", "anh/3894.jpg", "anh/3895.jpg", "anh/3896.jpg", "anh/3897.jpg", "anh/3898.jpg", "anh/3899.jpg", "anh/3900.jpg", "anh/3901.jpg", "anh/3902.jpg", "anh/3903.jpg", "anh/3904.jpg", "anh/3905.jpg", "anh/3906.jpg", "anh/3907.jpg", "anh/3908.jpg", "anh/3909.jpg", "anh/3910.jpg", "anh/brownie-chuoi-cacao.jpg", "anh/brownie-chuoi-yen-mach.jpg", "anh/brownie-sua-chua-whey.jpg", "anh/r1043017671667312.jpg", "anh/r1049263047987337.jpg", "anh/r1696002455498294.jpg", "anh/r1813889776464149.jpg", "anh/r1964331024447530.jpg", "anh/r1981354746602268.jpg", "anh/r2078646342746992.jpg", "anh/r2168462137321106.jpg", "anh/r2270259187118367.jpg", "anh/r4672879182988839.jpg", "anh/tiramisu-banh-gao.jpg", "anh/tiramisu-sua-chua-hy-lap.jpg", "anh/yen-mach-tiramisu.jpg"]);
 
 self.addEventListener('install', e => {
