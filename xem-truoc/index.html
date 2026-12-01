@@ -63,7 +63,7 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line-2) transparent;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line-2) transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 .9375rem/1.5 var(--font);font-stretch:100%;font-synthesis:none;-webkit-font-smoothing:antialiased}
 body.khoa{overflow:hidden}
 ::selection{background:var(--sel);color:var(--ink)}
@@ -75,8 +75,11 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 .i.fill{fill:currentColor;stroke:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums lining-nums}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-@media (min-width:768px){.wrap{padding:0 24px}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+@media (min-width:768px){.wrap{padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}}
+.skip{position:absolute;left:16px;top:-48px;z-index:50;padding:8px 14px;border-radius:8px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none}
+.skip:focus{top:8px}
+#noiDung{outline:none}
 
 .xt{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 16px}
 
@@ -151,13 +154,13 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 @media (min-width:1280px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 .card > a{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
-.card > a:focus-visible{outline:none}
-.card:has(> a:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.card > a{border-radius:inherit}
+.card > a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .c-img{aspect-ratio:4/5;background:var(--sunk);overflow:hidden}
 .c-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transition:transform .5s var(--ease)}
 @media (hover:hover){.card:hover .c-img img{transform:scale(1.035)}}
 .c-body{display:flex;flex-direction:column;flex:1;padding:10px 12px 12px}
-.c-body h3{margin:0 0 10px;font-size:.9375rem;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.c-body h2{margin:0 0 10px;font-size:.9375rem;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .c-kcal{margin-top:auto;padding-top:6px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;row-gap:2px}
 .c-kcal b{font-size:1.5rem;line-height:1;font-weight:850;font-stretch:76%;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .c-kcal .u{font-size:.75rem;color:var(--muted)}
@@ -307,7 +310,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
 .ck-prog{display:flex;gap:4px;padding:0 16px}
 .ck-prog span{flex:1;height:4px;border-radius:2px;background:var(--line-2);transition:background-color .2s}
 .ck-prog span.on{background:var(--ink)}
-.ck-body{position:relative;flex:1;overflow:auto;width:100%;max-width:720px;margin:0 auto;padding:32px 20px 24px}
+.ck-body{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;width:100%;max-width:720px;margin:0 auto;padding:32px 20px 24px}
 .ck-buoc{margin:0;font-size:1.5rem;line-height:1.45;font-weight:500;text-wrap:pretty;outline:none}
 .ck-buoc.tu-phai{animation:tuPhai .3s var(--ease)}
 .ck-buoc.tu-trai{animation:tuTrai .3s var(--ease)}
@@ -315,7 +318,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
 @keyframes tuTrai{from{opacity:.2;transform:translateX(-24px)}}
 .ck-meo{margin-top:28px;padding:12px 16px;border-radius:8px;background:var(--sunk);font-size:.9375rem}
 .ck-meo ul{margin:6px 0 0;padding-left:20px}
-.ck-nl{position:absolute;inset:0;z-index:2;overflow:auto;background:var(--surface);padding:16px 20px 24px}
+.ck-nl{position:absolute;inset:0;z-index:2;overflow:auto;overscroll-behavior:contain;background:var(--surface);padding:16px 20px 24px}
 .ck-nl ul{list-style:none;margin:0;padding:0}
 .ck-nl li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ck-nl li span:last-child{color:var(--ink-2);text-align:right;flex:none;max-width:45%}
@@ -326,6 +329,16 @@ ol.buoc{list-style:none;margin:0;padding:0}
 .ck-nav .btn.chinh{flex:2}
 @media (min-width:768px){.ck-buoc{font-size:2rem}.ck-top{padding:12px 24px}.ck-prog{padding:0 24px}}
 
+@media (hover:hover){
+  .btn:not(.ghost):not(:disabled):hover{background:color-mix(in srgb,var(--ink) 84%,var(--paper))}
+  .ibtn:hover,.star:hover{background:var(--surface);color:var(--ink)}
+  .pill:hover{background:var(--line)}
+  .stepper button:hover:not(:disabled){background:var(--sunk)}
+  .btn-loc:hover,.ck-nlbtn:hover:not([aria-expanded="true"]){background:var(--sunk)}
+  .sh-x:hover{background:var(--sunk)}
+  .buoc button:hover .tx{text-decoration:underline;text-decoration-color:var(--line-2)}
+  .lnk:hover{text-decoration-thickness:2px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -346,6 +359,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
   <symbol id="i-cook" viewBox="0 0 24 24"><path d="M3 11h18M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5M9 7.5c0-1.2 1-1.4 1-2.6M14 7.5c0-1.2 1-1.4 1-2.6"/></symbol>
 </svg>
 
+<a class="skip" href="#noiDung">Tới danh sách món</a>
 <header class="top">
   <div class="wrap top-in">
     <div class="brand">
@@ -355,7 +369,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
     <div class="search" role="search">
       <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
       <label class="sr" for="q">Tìm món</label>
-      <input id="q" type="search" placeholder="Tìm món hoặc nguyên liệu (vd: tôm, yến mạch)" autocomplete="off" enterkeyhint="search">
+      <input id="q" name="q" type="search" placeholder="Tìm món, nguyên liệu (vd: tôm)…" autocomplete="off" enterkeyhint="search">
       <button type="button" class="xoa" id="xoaQ" aria-label="Xóa ô tìm" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
   </div>
@@ -370,7 +384,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
 
 <div class="wrap layout">
   <aside class="side-loc loc" id="sideLoc" aria-label="Bộ lọc"></aside>
-  <main>
+  <main id="noiDung" tabindex="-1">
     <div class="kq"><p id="count" aria-live="polite"></p></div>
     <div class="dang-loc" id="dangLoc" hidden></div>
     <div class="grid" id="grid"></div>
@@ -435,7 +449,9 @@ ol.buoc{list-style:none;margin:0;padding:0}
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const boDau = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
-  const so = (x, le = 0) => { const p = Math.pow(10, le); return String(Math.round(x * p) / p).replace('.', ','); };
+  const DINH_SO = [0, 1].map(le => new Intl.NumberFormat('vi-VN', {maximumFractionDigits: le}));
+  const so = (x, le = 0) => DINH_SO[le].format(x);
+  const DINH_NGAY = new Intl.DateTimeFormat('vi-VN', {day: '2-digit', month: '2-digit', year: 'numeric'});
   const icon = (id, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
   const soPhan = m => (m.chia_duoc && chiaRieng[m.id]) ? chiaRieng[m.id] : m.so_phan;
@@ -512,13 +528,13 @@ ol.buoc{list-style:none;margin:0;padding:0}
   }
 
   // ===== Lưới món =====
-  function theMon(m) {
+  function theMon(m, thuTuThe) {
     const v = moiPhan(m), luu = !!sao[m.id], nh = nhanUoc(m);
     return `<article class="card">
       <a href="#/${encodeURIComponent(m.id)}">
-        <div class="c-img"><img loading="lazy" decoding="async" src="${GOC}${esc(m.anh)}" alt="" width="600" height="1066"></div>
+        <div class="c-img"><img loading="${thuTuThe < 4 ? 'eager' : 'lazy'}" decoding="async" src="${GOC}${esc(m.anh)}" alt="" width="600" height="1066"></div>
         <div class="c-body">
-          <h3>${esc(m.ten)}</h3>
+          <h2>${esc(m.ten)}</h2>
           <div class="c-kcal"><b>${uoc(m) ? '≈' : ''}${so(v.kcal)}</b><span class="u">kcal ${esc(donVi(m))}</span>${nh ? `<span class="uoc">${nh}</span>` : ''}</div>
           <div class="c-mac">
             <div><b>${so(v.dam)}g</b><span><i class="dot p"></i>Đạm</span></div>
@@ -654,7 +670,8 @@ ol.buoc{list-style:none;margin:0;padding:0}
 
   function veChiTiet(m) {
     const kenh = D.kenh[m.kenh] || {};
-    const ngay = m.luu_ngay.split('-').reverse().join('/');
+    const [y, th, d] = m.luu_ngay.split('-').map(Number);
+    const ngay = DINH_NGAY.format(new Date(y, th - 1, d));
     const video = m.video.map((u, i) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${icon('play', 'fill')}${m.video.length > 1 ? 'Video ' + (i + 1) : 'Xem video gốc'}</a>`).join('');
     const videoChu = m.video.length > 1
       ? ' · video ' + m.video.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(', ')
@@ -668,7 +685,7 @@ ol.buoc{list-style:none;margin:0;padding:0}
     $('detail').innerHTML = `
       <div class="d-wrap vao">
         <div class="d-media">
-          <div class="hero" id="hero"><img src="${GOC}${esc(m.anh)}" alt="${esc(m.ten)}" width="600" height="1066"></div>
+          <div class="hero" id="hero"><img fetchpriority="high" src="${GOC}${esc(m.anh)}" alt="${esc(m.ten)}" width="600" height="1066"></div>
           <div class="d-act">${video}<button type="button" class="btn" data-nau>${icon('cook')}Nấu từng bước</button></div>
         </div>
         <div class="d-main">
