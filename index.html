@@ -92,8 +92,17 @@ a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
 
 /* Đầu trang */
 .top-in{display:flex;flex-direction:column;gap:16px;padding-top:20px;padding-bottom:16px}
-.brand h1{margin:0;padding-bottom:6px;border-bottom:6px solid var(--ink);font-size:1.75rem;line-height:1.05;font-weight:850;font-stretch:78%;letter-spacing:-.01em}
+.brand h1{margin:0;font-size:1.75rem;line-height:1.05;font-weight:850;font-stretch:78%;letter-spacing:-.01em}
 .brand p{margin:6px 0 0;font-size:.8125rem;color:var(--ink-2)}
+/* Tên trang + 2 nút "Đã lưu", "Ngày mai" (03/12/2026: trên điện thoại trước đây không có chỗ mở hai phần này) */
+.brand-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:6px solid var(--ink)}
+.tat{display:flex;gap:2px;flex:none;margin:0 -6px -2px 0}
+.tat-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:58px;height:52px;padding:0 6px 4px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:.6875rem;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer}
+.tat-btn .i{width:22px;height:22px}
+.tat-btn .tn{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--paper);font-size:.6875rem;font-weight:700;line-height:18px;text-align:center}
+.tat-btn .tn:empty{display:none}
+#moSao[aria-pressed="true"]{background:var(--sunk)}
+#moSao[aria-pressed="true"] .i{fill:var(--star);stroke:var(--star-line)}
 .search{position:relative}
 .search input{width:100%;height:44px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);padding:0 44px;outline:none;font-size:1rem}
 .search input::placeholder{color:var(--muted)}
@@ -434,6 +443,28 @@ body.co-mai .layout{padding-bottom:104px}
   .m-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"mon cho" "tong cho" "goi cho";column-gap:56px;align-items:start}
 }
 
+/* ===== Chuyển sang máy khác (03/12/2026): sao + Ngày mai lưu riêng từng trình duyệt, chuyển bằng link / mã QR ===== */
+.m-head .btn{height:40px;margin-top:12px;padding:0 14px;font-size:.875rem}
+.m-head .btn .i{width:18px;height:18px}
+.chuyen-o{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 20px;max-width:44ch}
+.chuyen-o p{margin:0}
+.sh-body.ch{padding-bottom:16px}
+.ch-gi{margin:0;color:var(--ink-2)}
+.qr{display:grid;place-items:center;padding:16px 0 12px}
+.qr svg{display:block;width:min(260px,64vw);height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.ch-ds{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ch-ds li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ch-ds b{font-variant-numeric:tabular-nums}
+.ch-ds .i{width:18px;height:18px;margin-right:6px;vertical-align:-4px}
+.ch-ds .i.vang{fill:var(--star);stroke:var(--star-line)}
+.ch-cu{margin:12px 0 0;padding:10px 12px;border:1px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.875rem}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:.875rem;font-weight:600;box-shadow:0 6px 24px rgb(0 0 0 / .28);animation:len .3s var(--ease)}
+/* Mở trong Zalo / Facebook: bộ nhớ tách riêng với Chrome */
+.bao-app{display:flex;align-items:flex-start;gap:4px;padding:10px 4px 10px 16px;background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--warn-line);font-size:.8125rem;line-height:1.45}
+.bao-app p{flex:1;margin:4px 0 0}
+.bao-app .sh-x{color:var(--warn-ink);width:40px;height:40px}
+@media (hover:hover){.tat-btn:hover{background:var(--sunk)}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -455,13 +486,21 @@ body.co-mai .layout{padding-bottom:104px}
   <symbol id="i-cook" viewBox="0 0 24 24"><path d="M3 11h18M5 11v5a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-5M9 7.5c0-1.2 1-1.4 1-2.6M14 7.5c0-1.2 1-1.4 1-2.6"/></symbol>
   <symbol id="i-mai" viewBox="0 0 24 24"><path d="M5 8h14l-1.15 11.2a2 2 0 0 1-2 1.8H8.15a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M12 11.5v5M9.5 14h5"/></symbol>
   <symbol id="i-mai-ok" viewBox="0 0 24 24"><path d="M5 8h14l-1.15 11.2a2 2 0 0 1-2 1.8H8.15a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8M9.3 14.2l2 2 3.5-3.8"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 20h.01M20 14h.01"/></symbol>
 </svg>
 
 <a class="skip" href="#noiDung">Tới danh sách món</a>
+<div class="bao-app" id="baoApp" role="note" hidden></div>
 <header class="top">
   <div class="wrap top-in">
     <div class="brand">
-      <h1>Công thức healthy</h1>
+      <div class="brand-row">
+        <h1>Công thức healthy</h1>
+        <div class="tat">
+          <button type="button" class="tat-btn" id="moSao" aria-pressed="false" aria-label="Chỉ hiện món đã lưu"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span class="tn num" id="nSao"></span><span aria-hidden="true">Đã lưu</span></button>
+          <button type="button" class="tat-btn" id="moMai" aria-label="Mở danh sách ngày mai"><svg class="i" aria-hidden="true"><use href="#i-mai"/></svg><span class="tn num" id="nMai"></span><span aria-hidden="true">Ngày mai</span></button>
+        </div>
+      </div>
       <p>Kcal và macro tính cho mỗi phần ăn</p>
     </div>
     <div class="search" role="search">
@@ -498,6 +537,19 @@ body.co-mai .layout{padding-bottom:104px}
   <div class="sh-body loc" id="bodyLoc"></div>
   <div class="sh-foot"><button type="button" class="btn ghost" id="xoaLoc">Xóa lọc</button><button type="button" class="btn rong" id="xemKQ">Xem món</button></div>
 </dialog>
+
+<dialog class="sheet" id="dlgChuyen" aria-labelledby="chuyenT">
+  <div class="sh-head"><h2 id="chuyenT">Chuyển sang máy khác</h2><button type="button" class="sh-x" data-dong aria-label="Đóng"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="sh-body ch" id="chuyenBody"></div>
+  <div class="sh-foot" id="chuyenFoot"></div>
+</dialog>
+
+<dialog class="sheet" id="dlgNhan" aria-labelledby="nhanT">
+  <div class="sh-head"><h2 id="nhanT">Nhận từ máy khác</h2><button type="button" class="sh-x" data-dong aria-label="Đóng"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="sh-body ch" id="nhanBody"></div>
+  <div class="sh-foot" id="nhanFoot"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <section class="view" id="view" aria-labelledby="dTitle" hidden>
   <div class="v-bar" id="vBar">
@@ -539,6 +591,7 @@ body.co-mai .layout{padding-bottom:104px}
 </section>
 
 <script src="mon.js"></script>
+<script src="qr.js"></script>
 <script>
 (() => {
   // GOC: tiền tố đường dẫn ảnh. Trang chính nằm ở gốc nên để trống; bản xem thử đặt trong thư mục con thì đổi thành '../'.
@@ -663,6 +716,9 @@ body.co-mai .layout{padding-bottom:104px}
     document.querySelectorAll('input[data-sao-loc]').forEach(x => { x.checked = st.chiSao; });
     const soSao = MON.filter(m => sao[m.id]).length;
     document.querySelectorAll('[data-dem-sao]').forEach(x => { x.textContent = soSao ? ' (' + soSao + ')' : ''; });
+    $('nSao').textContent = soSao || '';
+    $('moSao').setAttribute('aria-pressed', st.chiSao);
+    $('moSao').setAttribute('aria-label', (st.chiSao ? 'Đang chỉ hiện món đã lưu' : 'Chỉ hiện món đã lưu') + (soSao ? ', ' + soSao + ' món' : ', chưa lưu món nào'));
     const soLoc = (st.dam ? 1 : 0) + (st.nau ? 1 : 0) + (st.chiSao ? 1 : 0);
     $('moLoc').classList.toggle('co', soLoc > 0);
     $('demLoc').textContent = soLoc || '';
@@ -729,7 +785,7 @@ body.co-mai .layout{padding-bottom:104px}
     $('empty').hidden = !rong;
     if (rong) {
       $('empty').innerHTML = (st.chiSao && !MON.some(m => sao[m.id]))
-        ? '<p>Chưa lưu món nào. Bấm hình ngôi sao trên ảnh món để lưu lại.</p><button type="button" class="btn ghost" data-bo="het">Xem tất cả món</button>'
+        ? '<p>Máy này chưa lưu món nào. Bấm hình ngôi sao trên ảnh món để lưu lại.</p><p>Đã lưu trên máy khác? Mở trang trên máy đó, bấm “Chuyển sang máy khác” ở cuối trang rồi quét mã bằng máy này.</p><button type="button" class="btn ghost" data-bo="het">Xem tất cả món</button>'
         : '<p>Không có món nào khớp với bộ lọc này.</p><button type="button" class="btn ghost" data-bo="het">Xóa bộ lọc và ô tìm</button>';
     }
     $('xemKQ').textContent = rong ? 'Không có món khớp' : 'Xem ' + ds.length + ' món';
@@ -1059,6 +1115,8 @@ body.co-mai .layout{padding-bottom:104px}
   function veFab(doi) {
     const ds = dsMai(), f = $('maiFab');
     document.body.classList.toggle('co-mai', ds.length > 0);
+    $('nMai').textContent = ds.length || '';
+    $('moMai').setAttribute('aria-label', 'Mở danh sách ngày mai' + (ds.length ? ', ' + ds.length + ' món' : ', chưa có món'));
     if (!ds.length) { f.hidden = true; return; }
     const kc = ds.reduce((s, [m, an]) => s + moiPhan(m).kcal * an, 0);
     f.innerHTML = `${icon('mai')}<span>Ngày mai</span><span class="so num">${ds.length}</span><span class="kc num">${so(kc)} kcal</span>`;
@@ -1129,7 +1187,8 @@ body.co-mai .layout{padding-bottom:104px}
     $('maiXoa').hidden = !ds.length;
     if (!ds.length) {
       b.innerHTML = `<div class="m-wrap"><header class="m-head"><h2 id="maiT" tabindex="-1">Ngày mai</h2></header>
-        <div class="m-rong"><p>Chưa có món nào cho ngày mai.</p><p>Bấm ${icon('mai')} trên ảnh món, hoặc nút “Thêm vào ngày mai” trong trang món. Trang sẽ cộng nguyên liệu các món thành một danh sách đi chợ.</p>
+        <div class="m-rong"><p>Máy này chưa có món nào cho ngày mai.</p><p>Bấm ${icon('mai')} trên ảnh món, hoặc nút “Thêm vào ngày mai” trong trang món. Trang sẽ cộng nguyên liệu các món thành một danh sách đi chợ.</p>
+        <p>Đã chọn món trên máy khác? Mở Ngày mai trên máy đó, bấm “Chuyển sang máy khác” rồi quét mã bằng máy này.</p>
         <button type="button" class="btn" data-mai-dong>Xem các món</button></div></div>`;
       theoDoiMai();
       return;
@@ -1156,7 +1215,7 @@ body.co-mai .layout{padding-bottom:104px}
     const san = nh.find(x => x[0] === 'san');
     const gy = goiY(ds);
     b.innerHTML = `<div class="m-wrap">
-      <header class="m-head"><h2 id="maiT" tabindex="-1">Ngày mai</h2><p>${ds.length} món · nguyên liệu cộng sẵn thành danh sách đi chợ</p></header>
+      <header class="m-head"><h2 id="maiT" tabindex="-1">Ngày mai</h2><p>${ds.length} món · nguyên liệu cộng sẵn thành danh sách đi chợ</p><button type="button" class="btn ghost" data-chuyen>${icon('qr')}Chuyển sang máy khác</button></header>
       <div class="m-grid">
         <section class="m-mon" aria-labelledby="maiMonT"><div class="sec-h"><h3 id="maiMonT">Món</h3></div><p class="goi-y">Bấm − / + theo số phần sẽ ăn. Danh sách đi chợ tính đủ nguyên liệu cho cả mẻ.</p><ul class="rm-ds">${mon}</ul></section>
         <section class="nl m-tong" aria-labelledby="maiTongT">
@@ -1257,9 +1316,152 @@ body.co-mai .layout{padding-bottom:104px}
     dongBoMai(); veMai(); $('maiT').focus();
   });
 
+  // ===== Đã lưu, Ngày mai ở đầu trang (03/12/2026) =====
+  $('moSao').addEventListener('click', () => { st.chiSao = !st.chiSao; capNhat(); });
+  $('moMai').addEventListener('click', () => diToi('#/ngay-mai'));
+
+  // ===== Chuyển sang máy khác (03/12/2026) =====
+  // Sao, Ngày mai, dấu tích đi chợ, số phần chia mẻ nằm trong localStorage của từng trình duyệt.
+  // Chuyển bằng link #/nhan/1~<sao>~<ngày mai>~<tích>~<chia>: mã món, mã nguyên liệu chỉ có a-z 0-9 -, nối bằng "." ; số phần ghi sau "_".
+  // Không dùng "*" (Zalo/Telegram hiểu là chữ đậm, cắt link); bỏ "~" thừa ở cuối (ứng dụng chat hay bỏ dấu cuối link).
+  const moD = d => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+  const dongD = d => { if (d.close) d.close(); else d.removeAttribute('open'); };
+  ['dlgChuyen', 'dlgNhan'].forEach(id => {
+    const d = $(id);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-dong]')) dongD(d); });
+  });
+  let henToast = 0;
+  function bao(chu) {
+    const t = $('toast');
+    t.textContent = chu; t.hidden = false;
+    clearTimeout(henToast);
+    henToast = setTimeout(() => { t.hidden = true; }, 4000);
+  }
+  const MA = /^[a-z0-9-]+$/;
+  function maHoa() {
+    const m = Object.keys(mai).filter(id => MON_ID[id]);
+    const p = [
+      Object.keys(sao).filter(id => MON_ID[id]),
+      m.map(id => mai[id] > 1 ? id + '_' + mai[id] : id),
+      m.length ? Object.keys(tich).filter(k => MA.test(k)) : [],
+      Object.keys(chiaRieng).filter(id => MON_ID[id]).map(id => id + '_' + chiaRieng[id])
+    ];
+    return {chu: ('1~' + p.map(a => a.join('.')).join('~')).replace(/~+$/, ''), sao: p[0].length, mai: p[1].length, tich: p[2].length};
+  }
+  function giaiMa(chu) {
+    const p = String(chu).trim().split('~');
+    if (p[0] !== '1' || p.length < 2) return null;
+    const ds = i => (p[i] || '').split('.').filter(Boolean);
+    const la = new Set();
+    const coMon = id => { if (MON_ID[id]) return true; if (MA.test(id)) la.add(id); return false; };
+    const cap = x => { const i = x.indexOf('_'); return i < 0 ? [x, 1] : [x.slice(0, i), Number(x.slice(i + 1))]; };
+    const hop = n => Number.isInteger(n) && n >= 1 && n <= 30;
+    const r = {
+      s: ds(1).filter(coMon),
+      m: ds(2).map(cap).filter(([id, n]) => coMon(id) && hop(n)),
+      t: ds(3).filter(k => MA.test(k)),
+      c: ds(4).map(cap).filter(([id, n]) => coMon(id) && hop(n) && MON_ID[id].chia_duoc)
+    };
+    r.la = la.size;
+    return r;
+  }
+  const soMuc = (n, dv) => n + ' ' + dv;
+  const dongDs = (sSao, sMai, sTich) => `<ul class="ch-ds">
+      <li><span>${icon('star', 'vang')}Món đã lưu</span><b>${soMuc(sSao, 'món')}</b></li>
+      <li><span>${icon('mai')}Ngày mai</span><b>${soMuc(sMai, 'món')}</b></li>
+      ${sTich ? `<li><span>${icon('check')}Đã tích đi chợ</span><b>${soMuc(sTich, 'thứ')}</b></li>` : ''}</ul>`;
+
+  function moChuyen() {
+    const d = maHoa(), web = /^https?:$/.test(location.protocol);
+    const link = location.origin + location.pathname + '#/nhan/' + d.chu;
+    let than, chan = '<button type="button" class="btn rong" data-dong>Đóng</button>';
+    if (!d.sao && !d.mai) {
+      than = `<p class="ch-gi">Máy này chưa có món đã lưu hay món cho ngày mai. Bấm ${icon('star')} hoặc ${icon('mai')} trên ảnh món, xong quay lại đây.</p>`;
+    } else if (!web) {
+      than = '<p class="ch-gi">Đang mở trang từ file trong máy. Mở trang bằng link trên mạng thì mới chuyển được.</p>';
+    } else {
+      let qr = '';
+      try { if (window.qrSvg) qr = `<div class="qr">${window.qrSvg(link, 'Mã QR để mở trên máy khác')}</div>`; } catch (e) {}
+      than = `<p class="ch-gi">Món đã lưu và Ngày mai chỉ nằm trong trình duyệt của máy này. ${qr ? 'Mở camera máy kia quét mã này' : 'Gửi link này sang máy kia'} để chép sang.</p>
+        ${qr}${dongDs(d.sao, d.mai, d.tich)}
+        <p class="goi-y">Máy kia sẽ hỏi lại trước khi nhận.${qr ? ' Không quét được thì gửi link.' : ''}</p>`;
+      chan = (navigator.share ? '<button type="button" class="btn ghost rong" data-gui-link>Gửi link</button>' : '') +
+        '<button type="button" class="btn rong" data-chep-link>Chép link</button>';
+      $('dlgChuyen').dataset.link = link;
+    }
+    $('chuyenBody').innerHTML = than;
+    $('chuyenFoot').innerHTML = chan;
+    moD($('dlgChuyen'));
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-chuyen]')) { moChuyen(); return; }
+    const link = $('dlgChuyen').dataset.link;
+    if (e.target.closest('[data-gui-link]')) { navigator.share({title: 'Công thức healthy', url: link}).catch(() => {}); return; }
+    const chep = e.target.closest('[data-chep-link]');
+    if (chep) {
+      const xong = ok => { chep.textContent = ok ? 'Đã chép link' : 'Không chép được'; setTimeout(() => { chep.textContent = 'Chép link'; }, 2000); };
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(() => xong(true), () => xong(false));
+    }
+  });
+
+  let nhanCho = null;
+  function moNhan(chu) {
+    const d = giaiMa(chu);
+    nhanCho = d;
+    const coSan = MON.some(m => sao[m.id]) || dsMai().length > 0;
+    if (!d) {
+      $('nhanBody').innerHTML = '<p class="ch-gi">Link này không đọc được (có thể bị cắt mất một đoạn khi gửi). Trên máy kia bấm “Chuyển sang máy khác” rồi gửi lại.</p>';
+      $('nhanFoot').innerHTML = '<button type="button" class="btn rong" data-dong>Đóng</button>';
+    } else {
+      const soSao = MON.filter(m => sao[m.id]).length, soMai = dsMai().length;
+      $('nhanBody').innerHTML = `<p class="ch-gi">Link từ máy khác mang theo:</p>${dongDs(d.s.length, d.m.length, d.m.length ? d.t.length : 0)}
+        ${d.la ? `<p class="goi-y">${d.la} món không có trong trang này nên bỏ qua.</p>` : ''}
+        ${coSan ? `<p class="ch-cu">Máy này đang có ${soSao} món đã lưu và ${soMai} món ngày mai. “Thay” xóa chúng và lấy y như máy kia; “Gộp” giữ cả hai.</p>` : ''}`;
+      $('nhanFoot').innerHTML = coSan
+        ? '<button type="button" class="btn ghost rong" data-nhan="gop">Gộp</button><button type="button" class="btn rong" data-nhan="thay">Thay bằng bản này</button>'
+        : '<button type="button" class="btn ghost" data-dong>Bỏ qua</button><button type="button" class="btn rong" data-nhan="thay">Nhận</button>';
+    }
+    moD($('dlgNhan'));
+  }
+  $('dlgNhan').addEventListener('click', e => {
+    const b = e.target.closest('[data-nhan]');
+    if (!b || !nhanCho) return;
+    const d = nhanCho, gop = b.dataset.nhan === 'gop';
+    nhanCho = null;
+    if (!gop) for (const o of [sao, mai, tich, chiaRieng]) for (const k in o) delete o[k];
+    d.s.forEach(id => { sao[id] = 1; });
+    d.m.forEach(([id, n]) => { mai[id] = gop ? Math.max(mai[id] || 0, n) : n; });
+    if (d.m.length) d.t.forEach(k => { tich[k] = 1; });
+    d.c.forEach(([id, n]) => { if (n === MON_ID[id].so_phan) delete chiaRieng[id]; else chiaRieng[id] = n; });
+    ghi('sao', sao); ghi('mai', mai); ghi('mai-tich', tich); ghi('chia', chiaRieng);
+    dongD($('dlgNhan'));
+    const soSao = MON.filter(m => sao[m.id]).length, soMai = dsMai().length;
+    bao(`Đã nhận: ${soSao} món đã lưu, ${soMai} món ngày mai`);
+    if (!soMai && soSao) st.chiSao = true;
+    capNhat();
+    dongBoMai(true);
+    if (soMai) diToi('#/ngay-mai');
+  });
+
+  // Mở link trong Zalo / Facebook: trang chạy trong trình duyệt riêng của ứng dụng, sao và Ngày mai không dùng chung với Chrome
+  const APP = [[/Zalo/i, 'Zalo'], [/FBAN|FBAV|FB_IAB|FB4A/i, 'Facebook'], [/Messenger/i, 'Messenger'], [/Instagram/i, 'Instagram'], [/\bLine\//i, 'Line']].find(([re]) => re.test(navigator.userAgent));
+  if (APP && !doc('an-bao-app', 0)) {
+    $('baoApp').innerHTML = `<p>Trang đang mở trong ${APP[1]}. Món đã lưu và Ngày mai ở đây tách riêng với Chrome. Muốn dùng chung: bấm ⋮ hoặc ··· rồi chọn mở bằng trình duyệt.</p><button type="button" class="sh-x" aria-label="Ẩn thông báo">${icon('x')}</button>`;
+    $('baoApp').hidden = false;
+    $('baoApp').querySelector('button').addEventListener('click', () => { $('baoApp').hidden = true; ghi('an-bao-app', 1); });
+  }
+
   // ===== Điều hướng theo # =====
-  // #/<id món>, #/<id món>/nau, #/ngay-mai. Trang món mở từ Ngày mai thì nằm đè lên Ngày mai (quay lại vẫn giữ chỗ cuộn).
+  // #/<id món>, #/<id món>/nau, #/ngay-mai, #/nhan/<dữ liệu từ máy khác>. Trang món mở từ Ngày mai thì nằm đè lên Ngày mai (quay lại vẫn giữ chỗ cuộn).
   function theoHash() {
+    const nh = location.hash.match(/^#\/nhan\/(.*)$/);
+    if (nh) {
+      // Bỏ dữ liệu khỏi thanh địa chỉ ngay, để tải lại trang hay bấm quay lại không hỏi lần nữa
+      history.replaceState(null, '', location.pathname + location.search);
+      let chu = nh[1];
+      try { chu = decodeURIComponent(chu); } catch (e) {}
+      moNhan(chu);
+    }
     const laMai = location.hash === '#/ngay-mai';
     const mm = laMai ? null : location.hash.match(/^#\/([^/]+)(\/nau)?$/);
     const m = mm ? MON_ID[decodeURIComponent(mm[1])] || null : null;
@@ -1309,13 +1511,14 @@ body.co-mai .layout{padding-bottom:104px}
       else if (e.key === 'ArrowLeft') buoc(-1);
       return;
     }
-    if (e.key !== 'Escape' || dlg.open) return;
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
     if (dangXem) $('vBack').click();
     else if (!$('mai').hidden) $('maiBack').click();
   });
 
   const kenhTen = Object.keys(D.kenh).map(k => `<a href="${esc(D.kenh[k].link)}" target="_blank" rel="noopener">${esc(D.kenh[k].ten)}</a>`).join(', ');
-  $('foot').innerHTML = 'Nguồn công thức: ' + kenhTen + '. Trang lưu để tự nấu.<br>Cập nhật ' + esc(D.cap_nhat || '') + '.';
+  $('foot').innerHTML = `<div class="chuyen-o"><button type="button" class="btn ghost" data-chuyen>${icon('qr')}Chuyển sang máy khác</button><p>Món đã lưu và Ngày mai nằm riêng trong trình duyệt từng máy. Nút này chép chúng sang điện thoại hay máy tính khác.</p></div>` +
+    'Nguồn công thức: ' + kenhTen + '. Trang lưu để tự nấu.<br>Cập nhật ' + esc(D.cap_nhat || '') + '.';
 
   capNhat();
   veFab();
