@@ -613,8 +613,8 @@ body.co-mai .layout{padding-bottom:104px}
     return uuTien.filter(v => co.has(v)).concat([...co].filter(v => !uuTien.includes(v)));
   };
   const LOAI = thuTu('loai', ['Món chính', 'Làm sẵn ăn dần', 'Bánh & ăn vặt', 'Đồ uống']);
-  const DAM = thuTu('dam_chinh', ['Gà', 'Tôm', 'Cá', 'Không thịt']);
-  const NAU = thuTu('cach_nau', ['Nồi chiên', 'Hấp', 'Nấu / luộc', 'Xào / áp chảo', 'Nướng', 'Cuốn', 'Xay', 'Không nấu']);
+  const DAM = thuTu('dam_chinh', ['Gà', 'Tôm', 'Cá', 'Heo', 'Không thịt']);
+  const NAU = thuTu('cach_nau', ['Nồi chiên', 'Hấp', 'Nấu / luộc', 'Xào / áp chảo', 'Nướng', 'Nồi cơm điện', 'Cuốn', 'Xay', 'Không nấu']);
 
   function khop(m, s) {
     if (s.loai && m.loai !== s.loai) return false;
