@@ -478,6 +478,17 @@ body.co-mai .layout{padding-bottom:104px}
 .db-tt.loi span{color:inherit}
 .db-them{margin:16px 0 0;font-weight:700}
 .db-tat{display:block;margin:12px auto 0}
+/* Mã nhóm (06/12/2026): gõ tay ở trình duyệt khác để ghép, và để so hai máy có cùng nhóm không */
+.db-ma{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:8px}
+.db-ma span{font-size:.875rem;font-weight:650}
+.db-ma b{font-size:1.375rem;letter-spacing:.1em;white-space:nowrap}
+.db-nhap{display:flex;gap:8px;margin:10px 0 0}
+.db-nhap input{flex:1;min-width:0;height:48px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);padding:0 14px;outline:none;font-size:1.125rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+.db-nhap input::placeholder{color:var(--muted);font-weight:400}
+.db-nhap input:focus{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 12%,transparent)}
+.db-nhap .btn{padding:0 18px}
+.db-loi{margin:6px 0 0;color:var(--warn-ink);font-size:.875rem;font-weight:600}
+.db-loi:empty{display:none}
 @media (hover:hover){.tat-btn:hover,.db-btn:hover{background:var(--sunk)}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
@@ -811,7 +822,7 @@ body.co-mai .layout{padding-bottom:104px}
     $('empty').hidden = !rong;
     if (rong) {
       $('empty').innerHTML = (st.chiSao && !MON.some(m => sao[m.id]))
-        ? '<p>Chưa lưu món nào. Bấm hình ngôi sao trên ảnh món để lưu lại.</p>' + (db ? '' : '<p>Đã lưu trên máy khác? Bật “Đồng bộ” (dưới tên trang) trên máy đó rồi lấy máy này quét mã.</p>') + '<button type="button" class="btn ghost" data-bo="het">Xem tất cả món</button>'
+        ? '<p>Chưa lưu món nào. Bấm hình ngôi sao trên ảnh món để lưu lại.</p>' + (db ? '' : '<p>Đã lưu trên máy khác? Bấm “Đồng bộ” (dưới tên trang) rồi nhập mã nhóm của máy đó.</p>') + '<button type="button" class="btn ghost" data-bo="het">Xem tất cả món</button>'
         : '<p>Không có món nào khớp với bộ lọc này.</p><button type="button" class="btn ghost" data-bo="het">Xóa bộ lọc và ô tìm</button>';
     }
     $('xemKQ').textContent = rong ? 'Không có món khớp' : 'Xem ' + ds.length + ' món';
@@ -1214,7 +1225,7 @@ body.co-mai .layout{padding-bottom:104px}
     if (!ds.length) {
       b.innerHTML = `<div class="m-wrap"><header class="m-head"><h2 id="maiT" tabindex="-1">Ngày mai</h2></header>
         <div class="m-rong"><p>Chưa có món nào cho ngày mai.</p><p>Bấm ${icon('mai')} trên ảnh món, hoặc nút “Thêm vào ngày mai” trong trang món. Trang sẽ cộng nguyên liệu các món thành một danh sách đi chợ.</p>
-        ${db ? '' : '<p>Đã chọn món trên máy khác? Bật “Đồng bộ” (dưới tên trang) trên máy đó rồi lấy máy này quét mã.</p>'}
+        ${db ? '' : '<p>Đã chọn món trên máy khác? Bấm “Đồng bộ” (dưới tên trang) rồi nhập mã nhóm của máy đó.</p>'}
         <button type="button" class="btn" data-mai-dong>Xem các món</button></div></div>`;
       theoDoiMai();
       return;
@@ -1390,6 +1401,10 @@ body.co-mai .layout{padding-bottom:104px}
   // Mỗi nhóm máy có một mã ghép ngẫu nhiên 22 ký tự (lưu ở ct-dong-bo.k). Máy đầu bấm "Bật đồng bộ" tạo mã; máy sau quét mã QR (#/ghep/<mã>) một lần.
   // Sửa sao, ngày mai, dấu tích, chia mẻ (qua ghi()) thì 0,7 giây sau gửi cả 4 mục lên. Mở trang, quay lại trang, và cứ 20 giây khi đang xem thì hỏi bản mới.
   // Hai máy sửa cùng lúc: máy chủ trả 409 kèm bản mới; máy gộp theo bản gốc lần trước (db.goc): thêm hay bỏ ở máy nào cũng giữ, rồi gửi lại.
+  // 06/12/2026: mỗi trình duyệt (Chrome, Samsung Internet, trình duyệt trong Zalo/Telegram) có bộ nhớ riêng. Camera quét QR hay mở trình duyệt khác
+  // với trình duyệt anh hay dùng, rồi máy trống bấm Bật tạo nhóm mới, nên các máy nằm ở nhóm khác nhau mà vẫn báo "Đã đồng bộ".
+  // Sửa: mã nhóm 8 ký tự (db.ngan) hiện ở mọi máy để so và để gõ tay ghép ở trình duyệt nào cũng được; tạo nhóm mới phải bấm 2 lần;
+  // nhóm lạc được gộp trên máy chủ (trả {chuyen}) thì máy tự sang nhóm đích.
   var DB_URL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? 'http://127.0.0.1:8787' : 'https://ct-dong-bo.ct-healthy-4tk0t.workers.dev';
   var KHO = {sao: sao, mai: mai, tich: tich, chia: chiaRieng};
   var MA_GHEP = /^[A-Za-z0-9_-]{22}$/;
@@ -1402,33 +1417,53 @@ body.co-mai .layout{padding-bottom:104px}
   const giong4 = (a, b) => Object.keys(KHO).every(t => giong(a[t], b[t]));
   const luuDb = () => { if (db) ghiTho('dong-bo', db); else { try { localStorage.removeItem('ct-dong-bo'); } catch (e) {} } };
   const linkGhep = () => location.origin + location.pathname + '#/ghep/' + db.k;
+  const NGAN = /^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{8}$/;
+  const hienNgan = n => n ? n.slice(0, 4) + '-' + n.slice(4) : '…';
+  function nhanNgan(j) {
+    if (!db || !j || !NGAN.test(j.ngan || '') || j.ngan === db.ngan) return;
+    db.ngan = j.ngan; luuDb();
+    const o = $('dbNgan');
+    if (o) o.textContent = hienNgan(db.ngan);
+  }
+  // Nhóm này đã gộp vào nhóm khác trên máy chủ: sang nhóm đó, giữ mọi thứ máy này đang có (gộp như bấm "Gộp" khi ghép)
+  function chuyenNhom(toi) {
+    if (!db || !MA_GHEP.test(toi || '') || toi === db.k) return false;
+    db = {k: toi, v: 0, goc: rongD(), ban: true};
+    luuDb();
+    return true;
+  }
+  // Xin trình duyệt đừng tự xóa dữ liệu trang khi máy đầy bộ nhớ (Chrome tự quyết, không hỏi)
+  function giuBoNho() { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {} }
 
   // ghi() gọi hàm này khi sao / ngày mai / tích / chia mẻ đổi
   function henDay() {
     if (!db) return;
     db.ban = true; luuDb();
-    clearTimeout(henGui); henGui = setTimeout(guiLen, 700);
+    clearTimeout(henGui); henGui = setTimeout(() => guiLen(), 700);
   }
-  async function guiLen(lan) {
+  // giu: gửi lúc rời trang (keepalive: trang bị đóng thì lệnh vẫn đi; trang còn sống thì vẫn nhận kết quả, khác sendBeacon)
+  async function guiLen(lan, giu) {
     if (!db || !db.ban || dangGui) return;
     dangGui = true;
     const k = db.k, gui = chupD();
     let tiep = '';
     try {
-      const r = await fetch(DB_URL + '/s/' + k, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({base: db.v || 0, d: gui}), cache: 'no-store'});
+      const r = await fetch(DB_URL + '/s/' + k, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify({base: db.v || 0, d: gui}), cache: 'no-store', keepalive: !!giu});
       const j = await r.json();
       if (!db || db.k !== k) return;
-      if (r.status === 409) { apBan(j); tiep = 'ngay'; }
+      if (j.chuyen) { if (chuyenNhom(j.chuyen)) tiep = 'keo'; else throw new Error('chuyen'); }
+      else if (r.status === 409) { nhanNgan(j); apBan(j); tiep = 'ngay'; }
       else if (r.ok) {
         db.v = j.v; db.goc = gui; db.luc = Date.now();
         db.ban = !giong4(chupD(), gui); // sửa thêm trong lúc gửi thì gửi tiếp
-        luuDb(); datTT('ok');
+        luuDb(); nhanNgan(j); datTT('ok');
         if (db.ban) tiep = 'ngay';
       } else throw new Error(r.status);
     } catch (e) { datTT('loi'); tiep = 'sau'; }
     finally { dangGui = false; }
-    if (tiep === 'ngay' && (lan || 0) < 5) guiLen((lan || 0) + 1);
-    else if (tiep) { clearTimeout(henGui); henGui = setTimeout(guiLen, 15000); }
+    if (tiep === 'keo') keoVe();
+    else if (tiep === 'ngay' && (lan || 0) < 5) guiLen((lan || 0) + 1);
+    else if (tiep) { clearTimeout(henGui); henGui = setTimeout(() => guiLen(), 15000); }
   }
   // Nhận bản từ máy chủ. Máy còn thay đổi chưa gửi (db.ban) thì gộp: món thêm / bỏ / đổi số ở máy này so với db.goc đè lên bản máy chủ.
   function apBan(j) {
@@ -1456,35 +1491,42 @@ body.co-mai .layout{padding-bottom:104px}
       if (dangXem) veNhan(dangXem);
     }
   }
-  async function keoVe() {
+  async function keoVe(lan) {
     clearTimeout(henKeo);
     if (!db) return;
-    if (dangGui || dangKeo || document.hidden) { if (!document.hidden) henKeo = setTimeout(keoVe, 3000); return; }
+    if (dangGui || dangKeo || document.hidden) { if (!document.hidden) henKeo = setTimeout(() => keoVe(), 3000); return; }
     dangKeo = true;
     const k = db.k;
+    let chuyen = false;
     try {
-      const r = await fetch(DB_URL + '/s/' + k + '?v=' + (db.v || 0), {cache: 'no-store'});
+      // Chưa biết mã nhóm thì không gửi v: máy chủ trả cả bản kèm mã nhóm
+      const r = await fetch(DB_URL + '/s/' + k + (db.ngan ? '?v=' + (db.v || 0) : ''), {cache: 'no-store'});
       if (db && db.k === k) {
         if (r.status === 204) datTT('ok');
         else if (r.ok) {
           const j = await r.json();
-          if ((j.v || 0) < (db.v || 0)) { db.v = 0; db.ban = true; luuDb(); } // máy chủ mất bản (hiếm): gửi lại cả danh sách
-          else apBan(j);
-          datTT('ok');
+          if (j.chuyen) chuyen = chuyenNhom(j.chuyen);
+          else {
+            nhanNgan(j);
+            if ((j.v || 0) < (db.v || 0)) { db.v = 0; db.ban = true; luuDb(); } // máy chủ mất bản (hiếm): gửi lại cả danh sách
+            else apBan(j);
+            datTT('ok');
+          }
         } else throw new Error(r.status);
       }
     } catch (e) { datTT('loi'); }
     finally { dangKeo = false; }
+    if (chuyen && (lan || 0) < 3) return keoVe((lan || 0) + 1);
     if (db && db.ban) guiLen();
-    if (db && !document.hidden) henKeo = setTimeout(keoVe, 20000);
+    if (db && !document.hidden) henKeo = setTimeout(() => keoVe(), 20000);
   }
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) { keoVe(); return; }
-    // Rời trang lúc còn thay đổi chưa gửi: gửi nốt (kết quả không chờ được; lần mở sau sẽ hỏi lại bản mới)
-    if (db && db.ban && navigator.sendBeacon) navigator.sendBeacon(DB_URL + '/s/' + db.k, new Blob([JSON.stringify({base: db.v || 0, d: chupD()})], {type: 'text/plain'}));
+    // Rời trang lúc còn thay đổi chưa gửi: gửi ngay, không chờ hẹn 0,7 giây
+    if (db && db.ban) { clearTimeout(henGui); guiLen(0, true); }
   });
-  window.addEventListener('online', keoVe);
-  window.addEventListener('focus', keoVe);
+  window.addEventListener('online', () => keoVe());
+  window.addEventListener('focus', () => keoVe());
 
   // Nút "Đồng bộ" dưới tên trang + bảng Đồng bộ
   const gioPhut = t => new Intl.DateTimeFormat('vi-VN', {hour: '2-digit', minute: '2-digit'}).format(new Date(t));
@@ -1510,20 +1552,32 @@ body.co-mai .layout{padding-bottom:104px}
   function veDongBo() {
     let than, chan;
     if (!db) {
+      const web = /^https?:$/.test(location.protocol);
       than = `${oTrangThai()}
-        <p class="ch-gi">Bật đồng bộ thì các máy đã ghép tự giống nhau: lưu món hay chọn món ngày mai ở máy nào, máy kia cũng có.</p>
-        <p class="goi-y">Máy khác đã bật rồi? Không cần bấm Bật ở đây: mở Đồng bộ trên máy đó rồi lấy camera máy này quét mã.</p>`;
-      chan = /^https?:$/.test(location.protocol)
-        ? '<button type="button" class="btn rong" data-db-bat>Bật đồng bộ trên máy này</button>'
+        <p class="db-them">Máy khác đã bật đồng bộ rồi?</p>
+        <p class="ch-gi">Nhập mã nhóm hiện trong mục Đồng bộ của máy đó.</p>
+        <form class="db-nhap" id="dbNhap" novalidate>
+          <label class="sr" for="dbMa">Mã nhóm</label>
+          <input id="dbMa" name="ma" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH" aria-describedby="dbMaLoi"${web ? '' : ' disabled'}>
+          <button type="submit" class="btn"${web ? '' : ' disabled'}>Ghép</button>
+        </form>
+        <p class="db-loi" id="dbMaLoi" role="alert"></p>
+        <p class="goi-y">Hoặc lấy camera máy này quét mã QR trên máy kia. Camera có thể mở trang bằng trình duyệt khác; khi đó mở trang ở trình duyệt hay dùng rồi nhập mã ở đây.</p>
+        <p class="db-them">Chưa bật ở máy nào?</p>
+        <p class="ch-gi">Tạo nhóm trên máy này, rồi ghép các máy khác vào bằng mã nhóm.</p>`;
+      chan = web
+        ? '<button type="button" class="btn ghost rong" data-db-bat>Tạo nhóm mới trên máy này</button>'
         : '<button type="button" class="btn rong" data-dong>Đóng</button>';
-      if (!/^https?:$/.test(location.protocol)) than += '<p class="ch-cu">Đang mở trang từ file trong máy. Mở bằng link trên mạng thì mới đồng bộ được.</p>';
+      if (!web) than += '<p class="ch-cu">Đang mở trang từ file trong máy. Mở bằng link trên mạng thì mới đồng bộ được.</p>';
     } else {
       let qr = '';
       try { if (window.qrSvg) qr = `<div class="qr">${window.qrSvg(linkGhep(), 'Mã QR để ghép máy khác')}</div>`; } catch (e) {}
       than = `${oTrangThai()}
+        <div class="db-ma"><span>Mã nhóm</span><b class="num" id="dbNgan">${hienNgan(db.ngan)}</b></div>
+        <p class="goi-y">Các máy cùng nhóm hiện cùng một mã. Máy nào hiện mã khác là đang ở nhóm khác: tắt đồng bộ ở máy đó rồi nhập mã này.</p>
         <p class="db-them">Thêm máy (điện thoại, máy tính khác)</p>
-        <p class="ch-gi">${qr ? 'Mở camera máy kia quét mã này, một lần là xong.' : 'Gửi link ghép sang máy kia rồi mở, một lần là xong.'}</p>${qr}
-        <p class="goi-y">Mã này như chìa khóa: ai có mã đều xem và sửa được danh sách, đừng đăng lên mạng.${qr ? ' Không quét được thì gửi link.' : ''}</p>
+        <p class="ch-gi">Trên máy kia, mở trang bằng trình duyệt hay dùng, bấm Đồng bộ rồi nhập mã nhóm.${qr ? ' Hoặc lấy camera máy kia quét mã QR này.' : ''}</p>${qr}
+        <p class="goi-y">Mã nhóm và mã QR như chìa khóa: ai có đều xem và sửa được danh sách, đừng đăng lên mạng.</p>
         <button type="button" class="lnk db-tat" data-db-tat>Tắt đồng bộ trên máy này</button>`;
       chan = (navigator.share ? '<button type="button" class="btn ghost rong" data-gui-link>Gửi link</button>' : '') +
         '<button type="button" class="btn rong" data-chep-link>Chép link</button>';
@@ -1536,13 +1590,22 @@ body.co-mai .layout{padding-bottom:104px}
   function moDongBo() { veDongBo(); if (!$('dlgDongBo').open) moD($('dlgDongBo')); if (db) keoVe(); }
   document.addEventListener('click', e => {
     if (e.target.closest('[data-dong-bo]')) { moDongBo(); return; }
-    if (e.target.closest('[data-db-bat]')) {
+    const bat = e.target.closest('[data-db-bat]');
+    if (bat) {
+      // Bấm lần đầu chỉ nhắc: máy trống bấm Bật trong khi máy khác đã có nhóm là lý do các máy lạc nhóm (06/12/2026)
+      if (!bat.dataset.chac) {
+        bat.dataset.chac = '1';
+        bat.textContent = 'Vẫn tạo nhóm mới';
+        if (!$('dbCanh')) $('dbBody').insertAdjacentHTML('beforeend', '<p class="ch-cu" id="dbCanh">Điện thoại hay máy tính khác của bạn đã bật đồng bộ rồi thì đừng tạo nhóm mới: hai nhóm không thấy nhau. Nhập mã nhóm của máy đó ở trên.</p>');
+        $('dbCanh').scrollIntoView({block: 'nearest'});
+        return;
+      }
       const b = new Uint8Array(16);
       crypto.getRandomValues(b);
       const k = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       db = {k, v: 0, goc: rongD(), ban: true};
-      luuDb(); datTT('ok'); veDongBo(); guiLen(); veLaiChuDongBo();
-      henKeo = setTimeout(keoVe, 20000);
+      luuDb(); giuBoNho(); datTT('ok'); veDongBo(); guiLen(); veLaiChuDongBo();
+      henKeo = setTimeout(() => keoVe(), 20000);
       return;
     }
     const tat = e.target.closest('[data-db-tat]');
@@ -1566,6 +1629,27 @@ body.co-mai .layout{padding-bottom:104px}
       (navigator.clipboard ? navigator.clipboard.writeText(linkGhep()) : Promise.reject()).then(() => xong(true), () => xong(false));
     }
   });
+  // Nhập mã nhóm 8 ký tự (ghép được ở trình duyệt nào cũng vậy, không cần camera)
+  document.addEventListener('submit', async e => {
+    if (e.target.id !== 'dbNhap') return;
+    e.preventDefault();
+    const o = $('dbMa'), loiO = $('dbMaLoi'), nut = e.target.querySelector('button');
+    const ma = o.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!NGAN.test(ma)) {
+      loiO.textContent = /[01ILO]/.test(ma) ? 'Mã nhóm không có chữ I, L, O và số 0, 1. Xem lại mã trên máy kia.' : 'Mã nhóm có 8 ký tự chữ và số, ví dụ ABCD-EFGH.';
+      o.focus(); return;
+    }
+    loiO.textContent = ''; nut.disabled = true; nut.textContent = 'Đang tìm…';
+    try {
+      const r = await fetch(DB_URL + '/n/' + ma, {cache: 'no-store'});
+      if (r.status === 404) { loiO.textContent = 'Không có nhóm nào mã này. Xem lại mã trên máy kia.'; o.focus(); return; }
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      dongD($('dlgDongBo'));
+      moGhep(j.k);
+    } catch (err) { loiO.textContent = 'Chưa kết nối được máy chủ đồng bộ. Kiểm tra mạng rồi thử lại.'; }
+    finally { nut.disabled = false; nut.textContent = 'Ghép'; }
+  });
 
   // Mở link ghép #/ghep/<mã> (quét mã QR từ máy đã bật)
   async function moGhep(k) {
@@ -1576,11 +1660,19 @@ body.co-mai .layout{padding-bottom:104px}
     moD($('dlgGhep'));
     let j;
     try {
-      const r = await fetch(DB_URL + '/s/' + k, {cache: 'no-store'});
-      if (!r.ok) throw new Error(r.status);
-      j = await r.json();
+      for (let lan = 0; lan < 3; lan++) {
+        const r = await fetch(DB_URL + '/s/' + k, {cache: 'no-store'});
+        if (!r.ok) throw new Error(r.status);
+        j = await r.json();
+        if (!j.chuyen) break;
+        // Link ghép của nhóm đã gộp vào nhóm khác: ghép thẳng vào nhóm đích
+        if (!MA_GHEP.test(j.chuyen)) throw new Error('chuyen');
+        k = j.chuyen;
+      }
+      if (j.chuyen) throw new Error('chuyen');
+      if (db && db.k === k) { dongD($('dlgGhep')); bao('Máy này đã đồng bộ rồi'); keoVe(); return; }
     } catch (e) {
-      $('ghepBody').innerHTML = '<p class="ch-gi">Chưa kết nối được máy chủ đồng bộ. Kiểm tra mạng rồi quét mã lại.</p>';
+      $('ghepBody').innerHTML = '<p class="ch-gi">Chưa kết nối được máy chủ đồng bộ. Kiểm tra mạng rồi thử lại.</p>';
       $('ghepFoot').innerHTML = '<button type="button" class="btn rong" data-dong>Đóng</button>';
       return;
     }
@@ -1605,12 +1697,14 @@ body.co-mai .layout{padding-bottom:104px}
     // Gộp: coi như mọi thứ máy này có là "mới thêm" (bản gốc rỗng) nên giữ lại cùng bản trên mạng
     db = {k, v: 0, goc: rongD(), ban: gop};
     apBan(j);
+    nhanNgan(j);
+    giuBoNho();
     dongD($('dlgGhep'));
     datTT('ok');
     bao('Đã ghép. Máy này sẽ tự đồng bộ');
     veLaiChuDongBo();
     if (db.ban) guiLen();
-    henKeo = setTimeout(keoVe, 20000);
+    henKeo = setTimeout(() => keoVe(), 20000);
   });
 
   let nhanCho = null;
@@ -1653,9 +1747,10 @@ body.co-mai .layout{padding-bottom:104px}
   });
 
   // Mở link trong Zalo / Facebook: trang chạy trong trình duyệt riêng của ứng dụng, sao và Ngày mai không dùng chung với Chrome
-  const APP = [[/Zalo/i, 'Zalo'], [/FBAN|FBAV|FB_IAB|FB4A/i, 'Facebook'], [/Messenger/i, 'Messenger'], [/Instagram/i, 'Instagram'], [/\bLine\//i, 'Line']].find(([re]) => re.test(navigator.userAgent));
+  // 06/12/2026: thêm Telegram và mọi trình duyệt nhúng trong ứng dụng Android (dấu "; wv)" trong User-Agent)
+  const APP = [[/Zalo/i, 'Zalo'], [/FBAN|FBAV|FB_IAB|FB4A/i, 'Facebook'], [/Messenger/i, 'Messenger'], [/Instagram/i, 'Instagram'], [/\bLine\//i, 'Line'], [/Telegram/i, 'Telegram'], [/; wv\)/, 'trình duyệt riêng của một ứng dụng']].find(([re]) => re.test(navigator.userAgent));
   if (APP && !doc('an-bao-app', 0)) {
-    $('baoApp').innerHTML = `<p>Trang đang mở trong ${APP[1]}. Món đã lưu và Ngày mai ở đây tách riêng với Chrome. Muốn dùng chung: bấm ⋮ hoặc ··· rồi chọn mở bằng trình duyệt.</p><button type="button" class="sh-x" aria-label="Ẩn thông báo">${icon('x')}</button>`;
+    $('baoApp').innerHTML = `<p>Trang đang mở trong ${APP[1]}. Món đã lưu và Ngày mai ở đây tách riêng với Chrome. Muốn dùng chung: bấm ⋮ hoặc ··· rồi chọn mở bằng trình duyệt, hoặc bấm Đồng bộ và nhập mã nhóm.</p><button type="button" class="sh-x" aria-label="Ẩn thông báo">${icon('x')}</button>`;
     $('baoApp').hidden = false;
     $('baoApp').querySelector('button').addEventListener('click', () => { $('baoApp').hidden = true; ghi('an-bao-app', 1); });
   }
@@ -1733,7 +1828,7 @@ body.co-mai .layout{padding-bottom:104px}
   veFab();
   datTT('');
   theoHash();
-  if (db) keoVe();
+  if (db) { keoVe(); if (/Chrome\//.test(navigator.userAgent)) giuBoNho(); }
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(() => {});
