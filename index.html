@@ -196,14 +196,19 @@ footer.foot{border-top:1px solid var(--line);padding:24px 16px 40px;text-align:c
 footer.foot a{color:var(--ink-2)}
 
 /* Bảng trượt lọc (điện thoại) */
-dialog.sheet{padding:0;border:0;color:var(--ink);background:var(--surface);width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:16px 16px 0 0;box-shadow:var(--shadow-up)}
+/* 06/12/2026: trình duyệt trong Telegram (iPhone) bóp phần giữa bảng về 0 (ảnh anh gửi). Không dựa vào dvh (ứng dụng nhúng có thể tính sai),
+   lấy chiều cao theo khung nhìn (%); phần giữa co theo nội dung (flex-basis auto, không phải 0%); bảng Đồng bộ luôn chừa ít nhất 240px để đọc, thiếu chỗ thì cả bảng cuộn. */
+dialog.sheet{padding:0;border:0;color:var(--ink);background:var(--surface);width:100%;max-width:100%;max-height:calc(100% - 48px);margin:auto 0 0;border-radius:16px 16px 0 0;box-shadow:var(--shadow-up);overflow:auto}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:len .32s var(--ease)}
 dialog.sheet::backdrop{background:rgb(10 9 7 / .45)}
 @keyframes len{from{transform:translateY(48px);opacity:.6}}
 .sh-head{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 4px 16px}
 .sh-head h2{margin:0;font-size:1.25rem;font-weight:850;font-stretch:80%}
 .sh-x{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
-.sh-body{flex:1;overflow:auto;padding:12px 16px 0;overscroll-behavior:contain}
+.sh-body{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 16px 0;overscroll-behavior:contain}
+#dbBody{min-height:min(240px,40vh)}
+/* Chạm mở bảng thì không vẽ viền focus quanh nút đóng (iPhone vẽ vòng tròn to); dùng bàn phím thì vẫn có */
+html[data-cham] .sh-x:focus-visible{outline:none}
 .sh-foot{display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 @media (min-width:768px){dialog.sheet{margin:auto;max-width:520px;border-radius:16px}}
 
@@ -1361,6 +1366,9 @@ body.co-mai .layout{padding-bottom:104px}
   // Link #/nhan/1~<sao>~<ngày mai>~<tích>~<chia>: mã món, mã nguyên liệu chỉ có a-z 0-9 -, nối bằng "." ; số phần ghi sau "_".
   // Nút tạo link đã thay bằng Đồng bộ; phần nhận giữ lại để link đã gửi vẫn mở được.
   const moD = d => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+  // Biết lần thao tác cuối là chạm/chuột hay bàn phím (cho viền focus nút đóng bảng)
+  document.addEventListener('pointerdown', () => { document.documentElement.dataset.cham = ''; }, true);
+  document.addEventListener('keydown', () => { delete document.documentElement.dataset.cham; }, true);
   const dongD = d => { if (d.close) d.close(); else d.removeAttribute('open'); };
   ['dlgDongBo', 'dlgNhan', 'dlgGhep'].forEach(id => {
     const d = $(id);
